@@ -1001,7 +1001,8 @@
                 ["seulement", "仅仅、只有", "seul 是「独自的、唯一的」，seulement 是它的副词形式：pas seulement… mais aussi… 不仅…而且…。"]],
               trans: "一年前，混合动力车占销量的 49%，电动汽车只有 26%。" },
             { t: "Les particuliers portent cette dynamique, avec 57 % des immatriculations et une progression de 31 % en un an.",
-              chunks: [["Les particuliers", "个人买家"], ["portent cette dynamique", "推动了这一势头"], ["avec 57 % des immatriculations", "占注册量的 57%"], ["et une progression de 31 % en un an", "且一年内增长了 31%"]],              structure: "portent 是 porter 的现在时第三人称复数。avec… 继续作伴随说明，把数据挂在主干后面——这是本篇反复出现的句式：主干 + avec + 数据。",
+              chunks: [["Les particuliers", "个人买家"], ["portent cette dynamique", "推动了这一势头"], ["avec 57 % des immatriculations", "占注册量的 57%"], ["et une progression de 31 % en un an", "且一年内增长了 31%"]],
+              structure: "portent 是 porter 的现在时第三人称复数。avec… 继续作伴随说明，把数据挂在主干后面——这是本篇反复出现的句式：主干 + avec + 数据。",
               phrases: [
                 ["les particuliers", "个人（买家、用户）", "与企业（professionnels）相对。particulier 作形容词还有「特别的、个人的」义：un cas particulier 一个特殊情况。"],
                 ["porter", "携带；穿戴；推动", "本义「拿着、穿着」：porter un sac 背包。这里是引申义「支撑、推动（一种趋势）」。"]],
@@ -2000,7 +2001,8 @@
                 ["patriotism", "爱国主义", "形容词 patriotic 爱国的。come before 在这里是「比……更重要、排在……前面」。"],
                 ["cover-up", "掩盖、隐瞒（真相）", "名词：a government cover-up 政府的掩盖行为。动词短语 cover up 是掩盖。与 clean-up（清理、整顿）只差一个词，斯科特用这对词逼黄仁勋选边站。"]],
               trans: "斯科特警告说，利润永远不能凌驾于爱国主义之上，并告诉黄仁勋：他要么做「清理组」的一员，要么就是「掩盖组」的一员。" },
-            { t: "Huang appeared visibly rattled during three hours of scathing questioning from senators of both parties.",              chunks: [["Huang appeared visibly rattled", "黄仁勋显得明显慌乱"], ["during three hours of scathing questioning", "在长达三小时的严厉质询中"], ["from senators of both parties", "质询来自两党的参议员"]],
+            { t: "Huang appeared visibly rattled during three hours of scathing questioning from senators of both parties.",
+              chunks: [["Huang appeared visibly rattled", "黄仁勋显得明显慌乱"], ["during three hours of scathing questioning", "在长达三小时的严厉质询中"], ["from senators of both parties", "质询来自两党的参议员"]],
               structure: "appear + 形容词是系动词结构「显得……」。scathing questioning 是「尖锐严厉的质询」；of both parties 说明质询跨党派，不是单一政党发难。",
               phrases: [
                 ["rattled", "慌乱的、心神不宁的", "rattle 本义是「发出咯咯声、震动」，人被问得 rattled 就是「被问慌了」。新闻描写听证会表现的常用词。"],
@@ -2999,7 +3001,8 @@
             var key = keyNorm(it.term) + "|" + a.id;
             if (seen[key]) return;
             var toks = tokensOf(it.term);
-            for (var i = 0; i < toks.length; i++) {              if (tokenMatchesRoot(toks[i], e, a.lang)) {
+            for (var i = 0; i < toks.length; i++) {
+              if (tokenMatchesRoot(toks[i], e, a.lang)) {
                 seen[key] = true;
                 out.push({ term: it.term, articleId: a.id, para: it.para, sent: it.sent, zhTitle: a.zhTitle, lang: a.lang });
                 break;
@@ -3439,7 +3442,7 @@
           '<label style="font-size:13.5px;color:var(--ink-2)">语速 <select id="sel-rate" aria-label="朗读语速">' +
             '<option value="0.8">0.8× 慢</option><option value="1">1.0× 正常</option><option value="1.2">1.2× 快</option>' +
           '</select></label></div>';
-        html += '<p class="hint">用法：在正文里<b>选中任意单词或句子</b>（手机长按拖动，电脑拖动鼠标），点「本地解析」：选中句子会调出该句的重点词块和整句翻译；选中单词会<b>先显示单词本身的解析</b>（中文意思、词性、音标、常用搭配，按本文语言查对应词表：法语文章查法语词表、英语文章查英语词表，屈折形式会自动还原到原形词条），下面再显示它所在原句、在本句中的意思和语法作用与整句翻译；万一有词不在词表里，会结合所在意群给出词义与词性推断，不会只报「不在词表」；选中词组或习语时，还会多一节「为什么可以这样用」，讲清它的字面意思、出处和引申。解析弹窗跟随选区出现，可拖动、可关闭，里面的「朗读」按本文语言发音。点段落的 ▶ 可整段朗读；精读模式下点句子旁的 🔊 听单句。</p>';
+        html += '<p class="hint">用法：在正文里<b>选中任意单词或句子</b>（手机长按拖动，电脑拖动鼠标），点「本地解析」：选中句子会调出该句的重点词块和整句翻译；选中单词会<b>先显示单词本身的解析</b>（中文意思、词性、音标、常用搭配，按本文语言查对应词表：法语文章查法语词表、英语文章查英语词表，屈折形式会自动还原到原形词条），下面再显示它所在原句、在本句中的意思和语法作用与整句翻译；万一有词不在词表里，会结合所在意群给出词义与词性推断，不会只报「不在词表」；选中任意词组（哪怕不在本文重点词块里）会<b>先给出词组本身的解析</b>：整体意思（优先用已有词组数据，其次结合所在意群的译文与逐词词义当场推导）、在本句中的语法作用、逐词拆解和组合来历，句中其他重点词块只作后面的补充；选中词组或习语时，还会多一节「为什么可以这样用」，讲清它的字面意思、出处和引申。解析弹窗跟随选区出现，可拖动、可关闭，里面的「朗读」按本文语言发音。点段落的 ▶ 可整段朗读；精读模式下点句子旁的 🔊 听单句。</p>';
 
         a.paras.forEach(function (p, pi) {
           html += '<section class="para" data-para="' + pi + '">';
@@ -3998,7 +4001,8 @@
       WORD_TABLE_FR["fines"] = WORD_TABLE_FR["fin"];
       WORD_TABLE_FR["perforer"] = ["[pèr-fo-ré]（佩尔福雷）", "打孔", "les perforer 给它们打孔"];
       WORD_TABLE_FR["assembler"] = ["[a-san-blé]（阿桑布莱）", "组装", "puis les assembler 再把它们组装起来"];
-      WORD_TABLE_FR["atelier"] = ["[a-te-lié]（阿特利耶）", "作坊、车间（un atelier）", "un atelier spécialisé 专门的作坊"];      WORD_TABLE_FR["specialise"] = ["[spé-sia-li-zé]（斯佩西亚利泽）", "专门的、专业的（spécialisé(e)）", "un atelier spécialisé 专门的作坊"];
+      WORD_TABLE_FR["atelier"] = ["[a-te-lié]（阿特利耶）", "作坊、车间（un atelier）", "un atelier spécialisé 专门的作坊"];
+      WORD_TABLE_FR["specialise"] = ["[spé-sia-li-zé]（斯佩西亚利泽）", "专门的、专业的（spécialisé(e)）", "un atelier spécialisé 专门的作坊"];
       WORD_TABLE_FR["spécialisé"] = WORD_TABLE_FR["specialise"];
       WORD_TABLE_FR["consacrer"] = ["[kon-sa-kré]（贡萨克雷）", "投入（时间、精力）", "consacrer (du temps) à… 为……投入（时间） · consacrer une heure à la lecture 花一小时阅读"];
       WORD_TABLE_FR["annee"] = ["[a-né]（阿内）", "一年（une année）", "une année entière 整整一年"];
@@ -4997,7 +5001,8 @@
       WORD_TABLE_FR["individu"] = ["[in-di-vi-du]（安迪维杜）", "个体", "un individu 一个个体", "名词 n. m."];
       WORD_TABLE_FR["individus"] = ["[in-di-vi-du]（安迪维杜）", "个体（复数）", "des individus 个体（复数）", "名词 n. m.（复数）"];
       WORD_TABLE_FR["vivants"] = ["[vi-van]（维旺）", "活着的（复数）；生物", "vivants 活着的 · les vivants 活着的个体", "形容词 adj.（复数）"];
-      WORD_TABLE_FR["rares"] = ["/ʁaʁ/", "稀少的（复数）", "relativement rares 相对稀少 · rares 稀少的", "形容词 adj.（复数）"];      WORD_TABLE_FR["menaces"] = ["[me-nas]（默纳斯）", "威胁（menaces，复数）", "les menaces 威胁（复数）", "名词 n. f.（复数）"];
+      WORD_TABLE_FR["rares"] = ["/ʁaʁ/", "稀少的（复数）", "relativement rares 相对稀少 · rares 稀少的", "形容词 adj.（复数）"];
+      WORD_TABLE_FR["menaces"] = ["[me-nas]（默纳斯）", "威胁（menaces，复数）", "les menaces 威胁（复数）", "名词 n. f.（复数）"];
       WORD_TABLE_FR["menacees"] = ["[me-na-sé]（默纳塞）", "受威胁的（menacées，阴性复数）", "espèces menacées 濒危物种", "形容词 adj. f.（复数）"];
       WORD_TABLE_FR["especes"] = ["[ès-pès]（埃斯佩斯）", "物种（espèces，复数）", "des espèces menacées 濒危物种", "名词 n. f.（复数）"];
       WORD_TABLE_FR["fruits"] = ["/fʁɥi/", "果实（复数）；成果", "porter ses fruits 取得成效 · les fruits 果实", "名词 n. m.（复数）"];
@@ -5996,7 +6001,8 @@
             if (i > 0) map[pair.slice(0, i)] = LABEL[pair.slice(i + 1)] || pair.slice(i + 1);
           });
         }
-        fill(POS_MAP_EN, "a:R access:N adopt:V alleged:A allocated:V alongside:P amid:P approach:N aviator:N backlog:N behaviour:N billionaire:N billionaires:N birthplace:N blockbuster:N bulletproof:A campaigner:N carbon:N certificate:N certified:A combined:A compared:V compliance:N compromise:V confirm:V conglomerate:N consummate:A coordinate:V core:N credibility:N critical:A crucial:A decade:N demand:N demonstrate:V depict:V depicts:V difference:N disclose:V disrupt:V disrupts:V distribute:V diversified:A divert:V donate:V double:A doubled:V downgrade:V durable:A emission:N emissions:N engage:V entire:A equatorial:A equitably:D equities:N equity:N everlasting:A exceed:V exceeding:V excellence:N exoplanet:N exoplanets:N extended:A extinguish:V extinguished:V extraordinary:A facility:N fisheries:N flow:N fluently:D forecast:N former:A gateway:N giant:N gunpowder:N habitable:A habitat:N habitats:N herald:V heralds:V highlight:V highlighted:V honoured:A hub:N inertia:N infrared:A infrastructure:N initial:A inspect:V installing:V institute:N institution:N insurer:N intended:V investor:N investors:N involve:V ipo:X itinerary:N lengthy:A librarian:N lifelong:A liquidity:N literacy:N literature:N maintenance:N malfunction:N metastatic:A minimise:V minimize:V misidentification:N mistakenly:D monitored:A observable:A occur:V once:D orbit:N outgoing:A outpace:V outpaced:V outstanding:A overcrowding:N overfishing:N overseas:D oversight:N overtake:V panel:N panels:N patriotism:N persist:V phenomenon:N philanthropist:N pilot:N pomp:N praise:V precision:N predatory:A probability:N prolong:V prosperity:N rattled:A receive:V reclaim:V reclaiming:V record:N recover:V removable:A renewable:A resist:V restore:V revolutionise:V ripple:N ripples:N rotate:V roughly:D scathing:A screen:V signage:N slot:N smuggle:V solar:A species:N stability:N star:N startup:N stay:V stipulate:V strain:V strategic:A striking:A surge:N surging:A synchronise:V synchronised:V the:R torque:N total:N totals:V track:V trading:N tumour:N tumours:N unmanned:A unused:A urge:V urgent:A veteran:N vision:N volatility:N warn:V wealth:N whenever:C wrongdoing:N co:X hand:X picked:A split:X second:N next:A generation:N");        fill(POS_MAP_FR, "achat:N acier:N americain:A americaine:A americains:A animal:N animaux:N annee:N ans:N antilope:N appartenir:V apres:P archeologue:N archeologues:N armee:N armure:N arrivee:N assembler:V atelier:N au:R autrefois:D aux:R baisse:N bassin:N blanc:A blanche:A captivite:N celebre:A centieme:N centiemes:N chasse:N chercheur:N chercheurs:N chez:P chiffre:N chiffres:N chrono:N concerne:A concernee:A concernees:A confrere:N connait:V connaitre:V consacrer:V contre:P corne:N cornes:N danger:N davantage:D decennie:N decouverte:N decouvrir:V dernier:A derniere:A des:R desert:N deserts:N devant:P disparaitre:V disparue:V donc:C du:R dynamique:N ecaille:N ecailles:N effile:A effilee:A effilees:A electrique:A electriques:A elever:V empocher:V en:P entier:A entiere:A espece:N est:V estime:A eteint:A eteinte:A etoffement:N fabrication:N fer:N fin:A fine:A fines:A fois:N fonte:N forger:V funeraire:A hausse:N haussiere:A hybrides:N immatriculation:N immatriculations:N immense:A incitation:N incontrole:A incontrolee:A jamais:D kilo:N kilos:N la:R le:R les:R librement:D liste:N livre:N livrer:V marche:N mausolee:N mauvais:A mauvaise:A medaille:N medailles:N menace:A menacee:A modele:N mois:N mondiaux:N monument:N mort:N nage:N nages:N natation:N neuf:A neuve:A neuves:A occasion:N officiellement:D onze:X parcourir:V particulier:N particuliers:N patiemment:D peninsule:N perdre:V perforer:V planete:N plaque:N plaques:N poids:N portent:V porter:V poursuit:V poursuivre:V premier:A premiere:A pres:P prouesse:N publier:V quart:N rapport:N reconstitue:V reconstituee:V reconstituer:V reculer:V regulierement:D reintroduction:N relativement:D remporter:V reproduction:N reste:V rester:V retour:N sacre:A sante:N sauvage:A seconde:N secondes:N secret:N secrets:N selon:P serie:N seulement:D specialise:A statut:N technique:A tendance:N tete:N thermique:A titre:N tombe:N tombes:N un:R une:R vehicules:N vendus:A ventes:N victime:N vieille:A vieux:A voire:D voiture:N voitures:N");
+        fill(POS_MAP_EN, "a:R access:N adopt:V alleged:A allocated:V alongside:P amid:P approach:N aviator:N backlog:N behaviour:N billionaire:N billionaires:N birthplace:N blockbuster:N bulletproof:A campaigner:N carbon:N certificate:N certified:A combined:A compared:V compliance:N compromise:V confirm:V conglomerate:N consummate:A coordinate:V core:N credibility:N critical:A crucial:A decade:N demand:N demonstrate:V depict:V depicts:V difference:N disclose:V disrupt:V disrupts:V distribute:V diversified:A divert:V donate:V double:A doubled:V downgrade:V durable:A emission:N emissions:N engage:V entire:A equatorial:A equitably:D equities:N equity:N everlasting:A exceed:V exceeding:V excellence:N exoplanet:N exoplanets:N extended:A extinguish:V extinguished:V extraordinary:A facility:N fisheries:N flow:N fluently:D forecast:N former:A gateway:N giant:N gunpowder:N habitable:A habitat:N habitats:N herald:V heralds:V highlight:V highlighted:V honoured:A hub:N inertia:N infrared:A infrastructure:N initial:A inspect:V installing:V institute:N institution:N insurer:N intended:V investor:N investors:N involve:V ipo:X itinerary:N lengthy:A librarian:N lifelong:A liquidity:N literacy:N literature:N maintenance:N malfunction:N metastatic:A minimise:V minimize:V misidentification:N mistakenly:D monitored:A observable:A occur:V once:D orbit:N outgoing:A outpace:V outpaced:V outstanding:A overcrowding:N overfishing:N overseas:D oversight:N overtake:V panel:N panels:N patriotism:N persist:V phenomenon:N philanthropist:N pilot:N pomp:N praise:V precision:N predatory:A probability:N prolong:V prosperity:N rattled:A receive:V reclaim:V reclaiming:V record:N recover:V removable:A renewable:A resist:V restore:V revolutionise:V ripple:N ripples:N rotate:V roughly:D scathing:A screen:V signage:N slot:N smuggle:V solar:A species:N stability:N star:N startup:N stay:V stipulate:V strain:V strategic:A striking:A surge:N surging:A synchronise:V synchronised:V the:R torque:N total:N totals:V track:V trading:N tumour:N tumours:N unmanned:A unused:A urge:V urgent:A veteran:N vision:N volatility:N warn:V wealth:N whenever:C wrongdoing:N co:X hand:X picked:A split:X second:N next:A generation:N");
+        fill(POS_MAP_FR, "achat:N acier:N americain:A americaine:A americains:A animal:N animaux:N annee:N ans:N antilope:N appartenir:V apres:P archeologue:N archeologues:N armee:N armure:N arrivee:N assembler:V atelier:N au:R autrefois:D aux:R baisse:N bassin:N blanc:A blanche:A captivite:N celebre:A centieme:N centiemes:N chasse:N chercheur:N chercheurs:N chez:P chiffre:N chiffres:N chrono:N concerne:A concernee:A concernees:A confrere:N connait:V connaitre:V consacrer:V contre:P corne:N cornes:N danger:N davantage:D decennie:N decouverte:N decouvrir:V dernier:A derniere:A des:R desert:N deserts:N devant:P disparaitre:V disparue:V donc:C du:R dynamique:N ecaille:N ecailles:N effile:A effilee:A effilees:A electrique:A electriques:A elever:V empocher:V en:P entier:A entiere:A espece:N est:V estime:A eteint:A eteinte:A etoffement:N fabrication:N fer:N fin:A fine:A fines:A fois:N fonte:N forger:V funeraire:A hausse:N haussiere:A hybrides:N immatriculation:N immatriculations:N immense:A incitation:N incontrole:A incontrolee:A jamais:D kilo:N kilos:N la:R le:R les:R librement:D liste:N livre:N livrer:V marche:N mausolee:N mauvais:A mauvaise:A medaille:N medailles:N menace:A menacee:A modele:N mois:N mondiaux:N monument:N mort:N nage:N nages:N natation:N neuf:A neuve:A neuves:A occasion:N officiellement:D onze:X parcourir:V particulier:N particuliers:N patiemment:D peninsule:N perdre:V perforer:V planete:N plaque:N plaques:N poids:N portent:V porter:V poursuit:V poursuivre:V premier:A premiere:A pres:P prouesse:N publier:V quart:N rapport:N reconstitue:V reconstituee:V reconstituer:V reculer:V regulierement:D reintroduction:N relativement:D remporter:V reproduction:N reste:V rester:V retour:N sacre:A sante:N sauvage:A seconde:N secondes:N secret:N secrets:N selon:P serie:N seulement:D specialise:A statut:N technique:A tendance:N tete:N thermique:A titre:N tombe:N tombes:N un:R une:R vehicules:N vendus:A ventes:N victime:N vieille:A vieux:A voire:D voiture:N voitures:N");
       })();
       POS_MAP_EN["co found"] = "动词 v."; POS_MAP_EN["hand picked"] = "形容词 adj."; POS_MAP_EN["split second"] = "名词 n.（短语）"; POS_MAP_EN["next generation"] = "名词 n.（短语）";
       /* 兜底解析：词不在词表时，用所在意群的释义 + 词性推断给出上下文解析，绝不只报「不在词表」 */
@@ -6167,6 +6173,316 @@
         return null;
       }
 
+      /* ============ 通用词组解析 ============
+         任意多词选区都当场生成解析，绝不以「是否预收录」为前提：
+         整体意思（优先已有词组数据，其次用所在意群译文印证逐词组合的推导）、
+         语法作用、逐词拆解（站内词表）、组合来历；整句精读只作后面的补充。 */
+      var KIND_NAME = { n: "名词", adj: "形容词", v: "动词", adv: "副词", prep: "介词", det: "冠词/限定词", pron: "代词", conj: "连词", num: "数词", x: "词" };
+      function posKindOf(pos) {
+        pos = pos || "";
+        if (pos.indexOf("名词") >= 0) return "n";
+        if (pos.indexOf("形容词") >= 0) return "adj";
+        if (pos.indexOf("动词") >= 0) return "v";
+        if (pos.indexOf("副词") >= 0) return "adv";
+        if (pos.indexOf("介词") >= 0) return "prep";
+        if (pos.indexOf("冠词") >= 0 || pos.indexOf("限定词") >= 0) return "det";
+        if (pos.indexOf("代词") >= 0) return "pron";
+        if (pos.indexOf("连词") >= 0) return "conj";
+        if (pos.indexOf("数词") >= 0 || pos.indexOf("序数") >= 0) return "num";
+        return "x";
+      }
+      /* 词条中文义项的「首要义」：取第一义项、去掉括号注与并列项，供词组意思组合推导 */
+      function shortGloss(zh) {
+        if (!zh) return "";
+        var s = String(zh).split(/[；;]/)[0];
+        s = s.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "");
+        s = s.split(/[、，,：:]/)[0];
+        return s.trim();
+      }
+      /* 找包含该词组（按词元连续匹配）的原句：先传入文章，再当前文章，再全部文章 */
+      function findPhraseSentence(phraseText, article) {
+        var pt = tokensOf(phraseText);
+        if (!pt.length) return null;
+        function scan(a) {
+          if (!a) return null;
+          for (var i = 0; i < a.paras.length; i++) {
+            var ss = a.paras[i].sents;
+            for (var j = 0; j < ss.length; j++) {
+              if (containsSeq(tokensOf(ss[j].t), pt)) return ss[j];
+            }
+          }
+          return null;
+        }
+        var r = scan(article) || scan(state.article);
+        if (r) return r;
+        for (var k = 0; k < ARTICLES.length; k++) { r = scan(ARTICLES[k]); if (r) return r; }
+        return null;
+      }
+      /* 词组命中的意群：完整包含该词组的意群优先，其余按出现顺序返回有重叠的意群 */
+      function chunksForPhrase(phraseText, sentObj) {
+        if (!sentObj || !sentObj.chunks) return [];
+        var pt = tokensOf(phraseText);
+        var out = [];
+        sentObj.chunks.forEach(function (c, ci) {
+          var ct = tokensOf(c[0]);
+          if (containsSeq(ct, pt)) { out.push({ en: c[0], zh: c[1], idx: ci, full: true }); return; }
+          var hit = false;
+          for (var i = 0; i < pt.length; i++) { if (ct.indexOf(pt[i]) >= 0) { hit = true; break; } }
+          if (hit) out.push({ en: c[0], zh: c[1], idx: ci, full: false });
+        });
+        return out;
+      }
+      /* 把选区拆成单词，逐个查站内词表（按本文语言）；整词查不到时再按撇号/连字符拆开查 */
+      function phraseWordItems(phraseText, lang) {
+        var rawTokens = String(phraseText).trim().split(/\s+/).filter(Boolean);
+        var items = [];
+        function pushItem(raw, entry) {
+          items.push({
+            raw: raw, entry: entry || null,
+            kind: entry ? posKindOf(entry.pos) : posKindOf(inferPOS(keyNorm(raw), lang)),
+            gloss: entry ? shortGloss(entry.zh) : ""
+          });
+        }
+        rawTokens.forEach(function (rt) {
+          var clean = rt.replace(/^[^A-Za-zÀ-ÿ0-9]+|[^A-Za-zÀ-ÿ0-9'’-]+$/g, "") || rt;
+          var entry = lookupWordEntry(clean, lang);
+          if (!entry && /['’-]/.test(clean)) {
+            var subs = clean.split(/['’-]/).filter(Boolean);
+            var any = false;
+            subs.forEach(function (st) { if (lookupWordEntry(st, lang)) any = true; });
+            if (subs.length > 1 && any) {
+              subs.forEach(function (st) {
+                if (lang === "en" && st.toLowerCase() === "s") return; /* 所有格 's 不单列 */
+                if (lang === "fr" && /^(l|d|j|n|s|qu)$/i.test(st)) return; /* 法语省音冠词/代词不单列 */
+                pushItem(st, lookupWordEntry(st, lang));
+              });
+              return;
+            }
+          }
+          pushItem(clean, entry);
+        });
+        return items;
+      }
+      /* 中心词位置：动词开头的选区按动词短语处理；名词短语英语取最后一个名词、法语取第一个名词 */
+      function phraseHeadIndex(items, lang) {
+        var i, firstN = -1, lastN = -1, firstContent = -1;
+        for (i = 0; i < items.length; i++) {
+          if (items[i].kind === "n") { if (firstN < 0) firstN = i; lastN = i; }
+          if (firstContent < 0 && items[i].kind !== "det" && items[i].kind !== "prep") firstContent = i;
+        }
+        if (firstContent >= 0 && items[firstContent].kind === "v") return firstContent;
+        if (lang === "fr") return firstN >= 0 ? firstN : (firstContent >= 0 ? firstContent : 0);
+        return lastN >= 0 ? lastN : items.length - 1;
+      }
+      function phraseTypeName(items, headIdx) {
+        if (items[0] && items[0].kind === "prep" && headIdx !== 0) return "介词短语";
+        return { n: "名词短语", v: "动词短语", adj: "形容词短语", adv: "副词短语" }[items[headIdx].kind] || "短语";
+      }
+      /* 逐词义项组合成词组整体义：英语「修饰在前、中心在后」按原序；
+         法语名词短语的后置修饰（形容词、de 短语）在中文里要提到中心词前面，按逆序前置 */
+      function composePhraseGloss(items, lang, headIdx) {
+        function part(it, isHead) {
+          if (!it || !it.gloss) return "";
+          if (it.kind === "det" || it.kind === "pron" || it.kind === "conj" || it.kind === "prep") return "";
+          var g = it.gloss;
+          if (!isHead && (it.kind === "adj" || it.kind === "n")) g = g.replace(/的$/, "");
+          if (it.kind === "n" && items.some(function (x) { return x.kind === "num"; })) g = g.replace(/们$/, ""); /* 有数词时不用「人们」这类复数说法：five people → 五人 */
+          return g;
+        }
+        var head = items[headIdx], parts = [], i;
+        if (head && head.kind === "n" && lang === "fr") {
+          var post = [];
+          for (i = headIdx + 1; i < items.length; i++) post.push(part(items[i], false));
+          post.reverse();
+          parts = parts.concat(post);
+          parts.push(part(head, true));
+          for (i = 0; i < headIdx; i++) parts.push(part(items[i], false));
+          return parts.filter(Boolean).join("");
+        }
+        for (i = 0; i < items.length; i++) parts.push(part(items[i], i === headIdx));
+        return parts.filter(Boolean).join("");
+      }
+      /* 语法作用：先定短语类型与中心词，再结合所在意群看它在句中的位置 */
+      function phraseRoleText(items, headIdx, lang, chunks, phraseText) {
+        var head = items[headIdx], s = "";
+        if (items[0] && items[0].kind === "prep" && headIdx !== 0) {
+          s = "介词短语：由介词「" + items[0].raw + "」引出，核心是「" + head.raw + "」" + (head.gloss ? "（" + head.gloss + "）" : "") + "，整个短语在句中作状语或定语，修饰主干的动作或名词。";
+        } else {
+          s = phraseTypeName(items, headIdx) + "：中心词是「" + head.raw + "」" + (head.gloss ? "（" + head.gloss + "，" + (KIND_NAME[head.kind] || "词") + "）" : "") + "。";
+          var mods = [];
+          items.forEach(function (it, i) {
+            if (i !== headIdx && (it.kind === "adj" || it.kind === "n") && it.gloss) mods.push("「" + it.raw + "」（" + it.gloss + "）");
+          });
+          if (mods.length && head.kind === "n") {
+            s += (lang === "fr"
+              ? "其中 " + mods.join("、") + " 是修饰成分，在法语里多放在中心词后面或用 de 连接，译成中文时要提到中心词前面。"
+              : "其中 " + mods.join("、") + " 是修饰成分，放在中心词前面作定语，逐层限定中心词的范围。");
+          } else if (mods.length && head.kind === "v") {
+            s += "其中 " + mods.join("、") + " 是这个动作涉及的对象或补充成分，跟动词连成一个整体来理解。";
+          }
+        }
+        var main = null;
+        for (var ci = 0; ci < chunks.length; ci++) { if (chunks[ci].full) { main = chunks[ci]; break; } }
+        if (main) {
+          var low = main.en.toLowerCase().replace(/\s+/g, " ");
+          var needle = String(phraseText).trim().toLowerCase().replace(/\s+/g, " ").replace(/[.,;:!?]+$/, "");
+          var at = needle ? low.indexOf(needle) : -1;
+          var firstTok = tokensOf(main.en)[0];
+          var fe = firstTok ? lookupWordEntry(firstTok, lang) : null;
+          var chunkIsPrep = fe ? posKindOf(fe.pos) === "prep" : false;
+          if (at >= 0) {
+            var after = main.en.slice(at + needle.length).replace(/^[\s,;:()"“”]+/, "").trim();
+            if (after) {
+              var aw = after.split(/\s+/).slice(0, 4).join(" ");
+              var afFirst = aw.split(" ")[0].replace(/^[^A-Za-zÀ-ÿ0-9]+|[^A-Za-zÀ-ÿ0-9'’-]+$/g, "");
+              var afe = afFirst ? lookupWordEntry(afFirst, lang) : null;
+              var afKind = afe ? posKindOf(afe.pos) : "x";
+              if (afKind === "n" || afKind === "adj") {
+                s += "在意群「" + main.en + "」里，它后面紧跟「" + aw + "」，所以它在这里作定语，修饰后面的成分；整个意群译为「" + main.zh + "」";
+              } else {
+                s += "在意群「" + main.en + "」（译为「" + main.zh + "」）里，它后面紧接「" + aw + "」，要连起来读";
+              }
+              if (chunkIsPrep) s += "；这个意群以介词开头，整体在句中作状语，补充说明主干";
+              s += "。";
+            } else if (chunkIsPrep) {
+              s += "所在意群「" + main.en + "」以介词开头，是介词短语，在句中作状语（译为「" + main.zh + "」）。";
+            } else {
+              s += "它所在的意群「" + main.en + "」译为「" + main.zh + "」，在句中按这个意群的整体意思理解。";
+            }
+          }
+        }
+        return s;
+      }
+      /* 组合来历：逐词义排成链，再说明按哪种词序规则合成整体义，并用意群译文印证；
+         已有词组数据的（固定说法/习语）不按字面相加，整体义以词组解析为准 */
+      function phraseCombineText(items, headIdx, lang, composed, chunks, recorded, confirmed, phraseText) {
+        var head = items[headIdx];
+        var chain = items.map(function (it) {
+          return "「" + it.raw + "」" + (it.gloss ? "＝" + it.gloss : "（无独立词条，结合上下文）");
+        }).join(" + ");
+        var s = "先看每个词的意思：" + chain + "。";
+        if (recorded) {
+          s += "不过这个词组是固定说法，整体意思不是逐词相加的结果，要以上方「词组解析」给出的整体义为准";
+          s += phraseWhy(phraseText) ? "；它为什么能这样用，见上方「为什么可以这样用」一节。" : "。";
+          return s;
+        }
+        if (composed) {
+          if (head.kind === "n" && lang === "fr") {
+            s += "法语的名词短语里，形容词和 de 短语多放在中心名词后面修饰它，译成中文时要把这些修饰成分提到中心词前面：先说修饰、再说中心词，所以合起来是「" + composed + "」";
+          } else if (head.kind === "n") {
+            s += "英语名词短语是「修饰在前、中心在后」：前面的词逐层限定中心词「" + head.raw + "」的范围，合起来就是「" + composed + "」";
+          } else if (head.kind === "v") {
+            s += "这是一个动词短语：以动词「" + head.raw + "」为核心，后面的成分是它的宾语或补充，整段连起来理解为「" + composed + "」";
+          } else {
+            s += "按各词的词义和词序连起来，整体就是「" + composed + "」";
+          }
+          var main = null;
+          for (var i = 0; i < chunks.length; i++) { if (chunks[i].full) { main = chunks[i]; break; } }
+          if (main && confirmed) s += "。所在意群「" + main.en + "」译为「" + main.zh + "」，把「" + composed + "」放回去正好对得上。";
+          else if (main) s += "。所在意群「" + main.en + "」译为「" + main.zh + "」，把这个整体义放回意群里连起来读，就能确定它在句中的意思。";
+          else s += "。";
+        } else {
+          s += "把每个词的意思按词序连起来，再对照所在意群的译文，就能确定这个词组在句中的意思。";
+        }
+        return s;
+      }
+      /* 词元变体集合（含原词与词形还原候选）：选中句中的屈折形式（如 pulled）
+         也能命中按原形收录的词组（如 pull no punches），不因词形变化漏掉已有数据 */
+      function tokenVariantSet(t, lang) {
+        var set = [t];
+        var vs = lang === "fr" ? lemmaVariantsFR(t) : lemmaVariantsEN(t);
+        vs.forEach(function (v) { if (set.indexOf(v) < 0) set.push(v); });
+        return set;
+      }
+      function tokensLemmaMatch(a, b, lang) {
+        if (a.length !== b.length) return false;
+        for (var i = 0; i < a.length; i++) {
+          var sa = tokenVariantSet(a[i], lang), sb = tokenVariantSet(b[i], lang), hit = false;
+          for (var j = 0; j < sa.length; j++) { if (sb.indexOf(sa[j]) >= 0) { hit = true; break; } }
+          if (!hit) return false;
+        }
+        return true;
+      }
+      /* 词组解析主函数：词组本身永远在最前面，整句内容只作补充 */
+      function buildPhraseAnalysis(phraseText, article, lang) {
+        var langName = lang === "fr" ? "法语" : "英语";
+        var items = phraseWordItems(phraseText, lang);
+        var headIdx = phraseHeadIndex(items, lang);
+        var sentObj = findPhraseSentence(phraseText, article);
+        var chunks = chunksForPhrase(phraseText, sentObj);
+        var mainChunk = null;
+        for (var ci = 0; ci < chunks.length; ci++) { if (chunks[ci].full) { mainChunk = chunks[ci]; break; } }
+        if (!mainChunk && chunks.length) mainChunk = chunks[0];
+        var chunkZhJoined = chunks.map(function (c) { return c.zh; }).join("");
+        $("#lk-phon").textContent = phraseTypeName(items, headIdx) + " · 共 " + items.length + " 个词";
+        /* —— 第一部分：词组整体意思。优先已有词组数据，其次逐词组合 + 意群译文印证 —— */
+        var pt = tokensOf(phraseText), exact = null, i;
+        if (sentObj && sentObj.phrases) {
+          for (i = 0; i < sentObj.phrases.length; i++) {
+            if (tokensLemmaMatch(tokensOf(sentObj.phrases[i][0]), pt, lang)) { exact = sentObj.phrases[i]; break; }
+          }
+        }
+        if (!exact) {
+          var allPh = allPhrases(lang);
+          for (i = 0; i < allPh.length; i++) {
+            if (tokensLemmaMatch(tokensOf(allPh[i][0]), pt, lang)) { exact = allPh[i]; break; }
+          }
+        }
+        /* 「为什么可以这样用」同样按原形匹配：选区是屈折形式时也能调出原形条目 */
+        var whyText = exact ? exact[0] : phraseText;
+        if (!exact) {
+          var whyKeys = Object.keys(PHRASE_WHY);
+          for (i = 0; i < whyKeys.length; i++) {
+            if (tokensLemmaMatch(tokensOf(whyKeys[i]), pt, lang)) { whyText = whyKeys[i]; break; }
+          }
+        }
+        var composed = composePhraseGloss(items, lang, headIdx);
+        var confirmed = !!composed && (chunkZhJoined.indexOf(composed) >= 0 || (sentObj && sentObj.trans && sentObj.trans.indexOf(composed) >= 0));
+        var meaning = "", meaningSrc = "none";
+        if (exact) { meaning = exact[1]; meaningSrc = "recorded"; }
+        else if (composed) { meaning = composed; meaningSrc = confirmed ? "chunk" : "derived"; }
+        var html = '<p class="lk-sec">词组解析 · 在本句中的意思</p>';
+        if (meaning) html += '<p class="lk-trans">' + esc(meaning) + '</p>';
+        else html += '<p class="lk-def">这个词组没有现成的整体译法，它的整体意思要靠下面的逐词拆解和所在意群的译文合起来读。</p>';
+        if (meaningSrc === "recorded") {
+          html += '<p class="lk-note">这是本文重点词块里已有的解析，优先采用。</p>';
+        } else if (meaningSrc === "chunk" && mainChunk) {
+          html += '<p class="lk-note">这个意思由所在意群的译文印证：意群「' + esc(mainChunk.en) + '」译为「' + esc(mainChunk.zh) + '」，其中与这个词组对应的部分就是「' + esc(meaning) + '」。</p>';
+        } else if (meaningSrc === "derived") {
+          html += '<p class="lk-note">这个意思由组成词的词义按' + (lang === "fr" ? "法语" : "英语") + '词序组合推导' + (chunkZhJoined ? '，并结合所在意群的译文理解：意群译为「' + esc(chunkZhJoined) + '」' : '') + '。</p>';
+        }
+        if (exact && exact[2]) html += '<p class="lk-sec">常用搭配 / 用法</p><p class="lk-def">' + esc(exact[2]) + '</p>';
+        html += whySectionHtml(whyText);
+        /* —— 第二部分：语法作用 —— */
+        html += '<p class="lk-sec">在本句中的语法作用</p><p class="lk-def">' + esc(phraseRoleText(items, headIdx, lang, chunks, phraseText)) + '</p>';
+        /* —— 第三部分：逐词拆解 —— */
+        html += '<p class="lk-sec">逐词拆解（站内' + langName + '词表）</p>';
+        items.forEach(function (it) {
+          if (it.entry) {
+            html += '<p class="lk-def"><b>' + esc(it.raw) + '</b>' + (it.entry.phon ? ' ' + esc(it.entry.phon) : '') + (it.entry.pos ? ' · ' + esc(it.entry.pos) : '') + ' — ' + esc(it.entry.zh) + (it.entry.base && keyNorm(it.entry.base) !== keyNorm(it.raw) ? '（原形 ' + esc(it.entry.base) + '）' : '') + '</p>';
+          } else {
+            html += '<p class="lk-def"><b>' + esc(it.raw) + '</b> · ' + esc(inferPOS(keyNorm(it.raw), lang)) + ' — 词表暂无独立词条，结合所在意群的译文理解。</p>';
+          }
+        });
+        /* —— 第四部分：组合来历 —— */
+        html += '<p class="lk-sec">组合起来为什么是这个意思</p><p class="lk-def">' + esc(phraseCombineText(items, headIdx, lang, composed, chunks, meaningSrc === "recorded", confirmed, whyText)) + '</p>';
+        /* —— 补充：所在原句、整句翻译、句中其他重点词块 —— */
+        if (sentObj) {
+          html += '<p class="lk-sec">所在原句（上下文）</p><p class="lk-sent">' + highlightWordHtml(sentObj.t, String(phraseText).trim()) + '</p>';
+          if (sentObj.trans) html += '<p class="lk-sec">整句翻译</p><p class="lk-def">' + esc(sentObj.trans) + '</p>';
+          var others = (sentObj.phrases || []).filter(function (ph) { return !tokensLemmaMatch(tokensOf(ph[0]), pt, lang); });
+          if (others.length) {
+            html += '<p class="lk-sec">句中其他重点词块（补充）</p>';
+            others.forEach(function (ph) {
+              html += '<p class="lk-def"><b>' + esc(ph[0]) + '</b> — ' + esc(ph[1]) + (ph[2] ? '<br><span style="color:var(--ink-2)">' + esc(ph[2]) + '</span>' : '') + '</p>';
+              html += whySectionHtml(ph[0]);
+            });
+          }
+        }
+        html += '<p class="lk-note">词组解析在本地当场生成：整体意思优先用已有词组数据，其次结合所在意群的译文与逐词词义推导，不联网、不调外部服务。</p>';
+        return html;
+      }
+
       function renderSentenceAnalysis(baked) {
         var html = "";
         if (baked.phrases && baked.phrases.length) {
@@ -6256,7 +6572,19 @@
           return;
         }
 
-        /* 选中句子 / 句段：直接调出该句已有的精读解析 */
+        /* 选中词组（两个以上词）：先给词组本身的解析（通用当场生成，不以是否收录为前提），
+           整句精读只作后面的补充；只有选区恰好是完整的一句时，才走下面的整句分支 */
+        if (wordCount >= 2) {
+          var isWholeSentence = !!baked && keyNorm(baked.t) === keyNorm(trimmed);
+          if (!isWholeSentence) {
+            $("#lk-body").innerHTML = buildPhraseAnalysis(trimmed, article, lang);
+            lookup.style.display = "flex";
+            positionLookup();
+            return;
+          }
+        }
+
+        /* 选中完整句子：直接调出该句已有的精读解析 */
         if (baked) {
           if (trimmed && trimmed.length < baked.t.length && baked.t.indexOf(trimmed) >= 0) {
             $("#lk-orig").innerHTML = highlightWordHtml(baked.t, trimmed);

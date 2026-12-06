@@ -681,7 +681,17 @@
         .ls-grid { gap: 16px; }
       }
 
-    </style>
+  
+    /* 原句标记（逐句精读视图）：重点词组渐变底色 / 专名虚线下划线；渐变与各主题背景同为暖色系、低饱和、只晕开一层 */
+    :root { --mk-a: rgba(250, 214, 168, .48); --mk-b: rgba(251, 199, 208, .40); }
+    :root[data-theme="eye"] { --mk-a: rgba(243, 198, 108, .36); --mk-b: rgba(239, 175, 128, .30); }
+    :root[data-theme="dark"] { --mk-a: rgba(152, 100, 56, .42); --mk-b: rgba(142, 72, 82, .36); }
+    .sent-orig .mk-ph { background-image: linear-gradient(100deg, var(--mk-a), var(--mk-b)); border-radius: 4px; padding: 0 3px; margin: 0 -1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+    .sent-orig .mk-nm { text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+    .mark-legend { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-3); }
+    .mark-legend .lg-ph { background-image: linear-gradient(100deg, var(--mk-a), var(--mk-b)); border-radius: 4px; padding: 0 6px; color: var(--ink-2); }
+    .mark-legend .lg-nm { text-decoration: underline dashed var(--accent) 1.5px; text-underline-offset: 4px; color: var(--ink-2); }
+  </style>
   </head>
   <body>
     <div class="wrap">
@@ -13862,6 +13872,579 @@ var ROOTS_IT = [
         }
       }
 
+
+      /* ================= 原句标记：重点词组渐变底色 · 专名虚线下划线 =================
+         词组标记用每句已有的重点词块数据在原句中匹配（含大小写/标点/词形变化处理）；
+         专名标记用逐句审定的专名数据（人名/地名/机构名，含德语按实际专名判定、日/韩/俄逐句判定）。
+         只用于逐句精读视图的原句；原文阅读视图不加标记。 */
+      var MarkHL = (function () {
+        var PROPER = {"aj-f16-hormuz":{"0-0":["United States","F-16","Strait of Hormuz","Oman"],"0-1":["Wall Street Journal","Wall Street"],"0-2":["US Air Force","US","Air Force"],"0-3":["US","Central Command"],"0-4":["Donald Trump"],"1-0":["Saronic","Corsair","Oman"],"1-1":["US","American"],"1-2":["New York Times","New York"],"1-3":["Corsair","US","Saronic"],"2-0":["Iran","F-16","Central Command"],"2-1":["Iran","Khatam","US"],"2-2":["United States","F-15E","Iran"],"3-0":["Strait of Hormuz"],"3-3":["Air Force"]},"it-inverno-neve":{"0-0":["Italia"],"1-2":["ECMWF"],"1-3":["Lazio","Campania","Calabria"],"2-1":["Mare del Nord","Mediterraneo"],"2-2":["Mediterraneo","Tirreno"],"2-3":["Italia"],"3-1":["Alpi"],"3-4":["Mediterraneo"]},"de-bahn-schnee":{"0-0":["Süddeutschland"],"0-1":["München"],"0-3":["Deutsche Bahn"]},"ko-bi-nalsi":{"0-0":["기상청"],"3-3":["기상청"]},"ja-jishin":{"0-0":["石川県","能登半島","能登"],"0-1":["輪島市","珠洲市"],"2-2":["輪島市"],"4-0":["能登"]},"ap-sarov-explosion":{"0-0":["Russia","Sarov"],"0-3":["Emergency Situations Ministry"],"1-0":["All-Russian Scientific Research Institute of Experimental Physics","Russian","Moscow"],"1-1":["Sarov","Russia","Nizhny Novgorod"],"1-2":["Sarov","Soviet","Cold War","Arzamas-16"],"1-3":["Andrei Sakharov","Soviet","Nobel Peace Prize"],"2-0":["International Atomic Energy Agency","Russian"],"2-1":["Rosatom","Alexei Likhachev"],"2-2":["Sarov","Arkhangelsk"],"3-0":["Russia"],"3-3":["Sarov"]},"es-elecciones-espana":{"0-0":["España"],"0-1":["Partido Popular","Alberto Núñez Feijóo","Feijóo"],"0-2":["Partido Socialista","Pedro Sánchez","Sánchez"],"0-3":["Vox","Santiago Abascal","Abascal"],"1-0":["Congreso","Feijóo","Vox"],"1-1":["España"],"1-3":["Feijóo","PP"],"2-0":["Sánchez"],"2-2":["Sánchez"],"3-0":["España"],"3-1":["Feijóo"],"3-2":["Ceuta","Marruecos","Policía Nacional"],"3-4":["Sánchez"],"3-5":["Vox","Sánchez"]},"it-ocse-economia":{"0-0":["OCSE","Italia"],"1-1":["PNRR"],"1-2":["OCSE"],"2-0":["Italia"],"2-3":["OCSE","Stefano Scarpetta","Scarpetta"],"3-0":["Scarpetta"],"3-1":["Italia"]},"ja-tenki-ame":{"0-0":["気象庁","北海道"],"0-2":["札幌市"],"0-3":["気象庁"],"1-0":["JR北海道","北海道"],"1-3":["北海道"],"3-0":["気象庁"]},"es-inmigrantes-espana":{"0-0":["Partido Popular","Vox"],"1-1":["Abascal","España"],"1-2":["España","Vox"],"1-3":["Feijóo"],"2-0":["Constitución"],"2-1":["Feijóo"],"2-2":["PP"],"2-4":["Vox"],"3-0":["Sánchez"],"3-3":["José María Aznar","PP"],"3-4":["España"]},"scmp-lagarde-wef":{"0-0":["World Economic Forum","European Central Bank","Christine Lagarde","Lagarde"],"0-1":["Davos"],"0-2":["Lagarde","ECB","Ethics Committee","Governing Council"],"0-3":["ECB"],"1-0":["Lagarde","French","International Monetary Fund"],"1-1":["Klaus Schwab","Schwab"],"1-2":["Schwab"],"2-0":["Lagarde"],"2-1":["WEF"],"2-2":["Lagarde","Baker McKenzie"],"2-3":["IMF"],"3-0":["Davos"],"3-1":["Davos","Washington","Beijing"],"3-2":["Lagarde"],"3-3":["Davos","Swiss"]},"es-cirugia-idiomas":{"0-0":["Camille Begin","Toronto"],"2-1":["Anna Piasecki","Universidad del Oeste de Inglaterra"],"3-3":["Barcelona","Gloria Villalba Martínez"]},"bbc-wallstreet":{"0-0":["US","Nasdaq"],"0-2":["NYSE","Lynn Martin","BBC"],"1-1":["US"],"2-0":["Nasdaq","Intercontinental Exchange","NYSE Arca","NYSE","Cboe EDGX","MEMX","24X"],"2-1":["Chuck Mack","Nasdaq","American"],"2-2":["US"],"2-3":["Robinhood","Charles Schwab","Schwab"],"2-4":["US"],"2-5":["Russ Mould","AJ Bell"],"3-0":["Wall Street"],"3-3":["Asian","US"]},"it-inflazione-euro":{"1-2":["Eurostat"],"2-0":["Italia"]},"de-solar-rekord":{"0-0":["Deutschland"],"2-2":["Deutschland"],"3-3":["Sonne"]},"es-ines-santos":{"0-0":["ONU","Acnur","Inés Santos","Inés","Santos","Premio Nansen","Américas"],"0-1":["Santos","Ecuador","Colombia","Venezuela"],"0-2":["Isla Trinitaria","Guayaquil"],"0-3":["Inés"],"1-3":["Inés"],"2-1":["Inés"],"2-2":["Nia Kali"],"3-0":["Allison","Inés"],"3-1":["Nia Kali"],"3-3":["Inés"]},"it-inapp-salari":{"0-0":["Inapp","Roma"],"0-2":["Istat","Inps","Inapp","Unioncamere"],"0-3":["Italia"],"3-2":["Mezzogiorno"]},"ko-robot-cafe":{"0-0":["서울"],"2-3":["서울"]},"it-pompei-guardaroba":{"0-0":["Pompei"],"0-1":["Vesuvio"],"2-2":["Romani"],"3-0":["Cornelius Maxium"],"3-2":["Pompei","Gabriel Zuchtriegel"]},"ko-gosok-yeolcha":{"0-0":["KTX-청룡","청룡"],"0-3":["서울","부산"],"1-0":["청룡"],"3-0":["서울","부산"],"3-1":["코레일"]},"bbc-billionaires":{"0-1":["Swiss","UBS"],"0-3":["Oxfam"],"1-1":["US","China"],"1-2":["Europe","Germany","Switzerland","UK"],"1-3":["UK"],"2-0":["UBS"],"2-1":["Elon Musk","SpaceX"],"2-2":["Amazon","Jeff Bezos","Larry Page","Sergey Brin","Meta","Mark Zuckerberg"],"2-3":["China"],"3-1":["UBS"]},"es-delfines-escocia":{"0-0":["Escocia"],"0-3":["Hébridas"],"1-1":["Hébridas","Escocia"],"2-3":["Escocia"]},"de-weihnachtsmarkt":{"0-0":["Deutschland"],"0-3":["Nürnberg","Dresden","Köln"],"1-2":["Deutschland"],"2-2":["Nikolaus"]},"fr-flotte-fantome":{"0-0":["Ukraine","Russie"],"0-1":["Moscou"],"0-2":["Russie"],"1-0":["Européens","Ukraine"],"1-1":["Kremlin"],"1-2":["Moscou","Européens","Ukraine"],"1-3":["Russes","Européens","Russie"],"3-0":["Russie"],"3-1":["Chine"]},"bbc-solar-rail":{"0-1":["Swiss","Sun-Ways"],"0-2":["Yasmin Morgan-Griffiths","Swiss","Buttes"],"1-0":["Buttes"],"2-2":["Switzerland"],"2-3":["France","SNCF"],"3-3":["Sun-Ways","Switzerland"]},"fr-hommage-trappes":{"0-0":["Trappes","La Verrière"],"0-1":["Invalides","Paris"],"0-2":["Pengo Bossio Wangi"],"2-2":["République"],"3-0":["France"],"3-2":["Pengo Bossio Wangi"]},"fr-oryx-arabie":{"0-0":["RFI"],"1-4":["Qatar"]},"tc-nvidia-hearing":{"0-0":["Nvidia","Jensen Huang","Huang"],"0-1":["Senate Banking Committee","Nvidia","China"],"0-2":["Huang","Tim Scott","Scott"],"0-3":["Scott","Huang"],"0-4":["Huang"],"1-0":["Huang","Nvidia"],"1-1":["Megaspeed","Nvidia","China","US"],"1-2":["Nvidia","Megaspeed"],"1-3":["Bloomberg","Nvidia Blackwell","Nvidia","Chinese","Megaspeed"],"2-0":["Pete Ricketts"],"2-1":["Huang","Nvidia"],"2-2":["Nvidia","US","China"],"3-0":["Washington","China"]},"reuters-el-nino":{"0-0":["El Niño","World Meteorological Organization"],"0-1":["UN","El Niño"],"0-3":["Pacific"],"0-4":["Pacific"],"1-0":["WMO","Celeste Saulo"],"1-1":["El Niño"],"1-3":["South America","Peru","Ecuador","Fiji","Colombia"],"2-0":["El Niño","UN","António Guterres"],"2-1":["East Africa","Africa","Central America","Caribbean","Amazon Basin","Amazon"],"2-2":["WMO","El Niño"],"2-3":["Australia","Southeast Asia"],"3-2":["El Niño"]},"it-gene-malaria":{"0-0":["Italia"],"0-1":["CNR","Sassari"],"0-2":["Nature"],"1-1":["SardiNIA","Ogliastra"],"3-0":["Francesco Cucca"],"3-1":["Sardegna"]},"es-venezolanos-regreso":{"0-0":["Venezuela"],"0-1":["Organización Internacional para las Migraciones","OIM"],"0-2":["OIM","Amy Pope","Pope","Venezuela","Delcy Rodríguez"],"1-0":["OIM"],"2-0":["OIM","Venezuela"],"2-3":["Reuters"],"3-0":["OIM"],"3-3":["Pope","La Guaira","OIM"]},"it-istat-lavoro":{"0-0":["Istat"],"0-1":["Italia"],"1-2":["Europa"]},"ko-dal-tamsa":{"0-0":["한국","다누리"],"0-1":["다누리"],"1-0":["다누리"],"3-0":["한국"],"3-1":["다누리"],"3-2":["다누리"],"3-3":["다누리","한국"]},"de-eauto-verkauf":{"0-0":["Deutschland"]},"es-ratas-minas":{"0-1":["Bart Weetjens","Weetjens"],"0-2":["Weetjens","Goldie"],"1-0":["Weetjens"],"1-1":["Diana","Angola"],"1-2":["Edimburgo"],"1-4":["Weetjens"],"3-0":["Bélgica","Tanzania","APOPO"],"3-1":["APOPO","Mozambique"],"3-2":["Mozambique"],"3-3":["Magawa","Camboya"],"3-4":["Magawa"],"3-5":["APOPO"]},"fr-gaza-inondations":{"0-0":["Gaza"]},"it-azzurrini-belgio":{"0-0":["Belgio","Mondiale","Qatar"],"0-1":["Doha"],"0-2":["Italia"],"0-3":["Azzurrini","Europa"],"1-0":["Azzurrini","Federico Croci","Croci"],"1-1":["Croci","Fiorentina"],"1-2":["Giampaolo Bonifazi","Bonifazi"],"1-3":["Bonifazi","Roma"],"2-0":["Belgio"],"2-1":["Italia"],"2-2":["Corigliano"],"2-3":["Corigliano"],"3-0":["Azzurrini","Brasile"],"3-1":["Brasile","Marocco"],"3-2":["Daniele Franceschini"],"3-3":["Italia"],"3-4":["Azzurrini","Belgio"]},"ja-ev-car":{"1-1":["徳島市"]},"de-wolf-wald":{"0-0":["Deutschland"],"0-3":["Brandenburg","Sachsen"],"1-0":["Deutschland"],"3-2":["Deutschland"]},"bbc-reading-pleasure":{"0-2":["Lucy Powell","Powell"],"0-3":["Powell"],"1-0":["Sue Wallman"],"2-0":["BBC"],"2-1":["England"],"2-2":["England"],"2-3":["English"]},"ja-kenko":{"0-2":["厚生労働省"]},"fr-armure-chine":{"0-0":["Chine"],"0-1":["Xi'an"],"0-2":["Qin Shi Huang"],"0-3":["Qin Shi Huang"],"3-2":["Xi'an"],"3-3":["Chine"]},"fr-marchand-natation":{"0-0":["Pékin"],"0-1":["Léon Marchand","Marchand"],"1-0":["Américains","Luca Urlando","Ilya Kharun"],"1-2":["Léon Marchand","Marchand"],"2-1":["Luca Urlando"],"2-3":["France Télévisions","France"],"3-1":["Marchand"],"3-3":["Pékin"]},"cnn-buffett-obituary":{"0-0":["Warren Buffett","Warren","Buffett","Omaha"],"0-1":["Berkshire Hathaway","Berkshire"],"0-2":["Berkshire","Buffett"],"0-3":["Warren","Greg Abel","Abel","Berkshire","Buffett"],"1-0":["Buffett","Howard"],"1-1":["Buffett"],"1-2":["Berkshire"],"1-3":["Abel","Berkshire","Buffett"],"2-0":["Omaha"],"2-1":["Giving Pledge","Bill Gates","Melinda French Gates","French"],"2-2":["Berkshire","GEICO","Burlington Northern Santa Fe","Dairy Queen"],"3-0":["Berkshire"],"3-1":["Omaha","Berkshire","Woodstock"],"3-2":["Buffett","Abel"],"3-3":["Omaha","Buffett"]},"aj-kim-state-visit":{"0-0":["North Korean","Korean","Kim Jong Un","Kim","Beijing","China","Kim Il Sung"],"0-1":["Kim","Ri Sol Ju","Kim Yo Jong"],"0-2":["Xi Jinping"],"0-3":["North Korea-China Friendship","North Korea","China","Korean","Chinese","Korean Central News Agency"],"0-4":["Kim","Beijing","Pyongyang","North Korean","Korean"],"1-1":["China","Kim"],"2-0":["Kim","China","Chinese","Pyongyang"],"2-1":["Kim","Beijing","North Korean","Korean"],"2-2":["Pyongyang","Beijing","China","North Korea"],"3-0":["Pyongyang","Moscow"],"3-1":["Beijing","Korean","Washington"],"3-2":["Chinese"],"3-3":["Kim","Beijing"]},"es-puente-pumas":{"0-0":["California"],"0-1":["Wallis Annenberg","Los Ángeles"],"1-0":["Santa Mónica"],"1-1":["Pacífico"],"2-0":["P-22"],"2-1":["P-22","Griffith Park","Los Ángeles"],"2-2":["P-22"],"2-3":["Wallis Annenberg"]},"it-robot-umanoidi":{"0-0":["Generative Bionics","Genova"],"1-0":["Daniele Pucci"],"1-3":["Genova"],"2-0":["Physical AI Data Factory"],"3-2":["Daniele Pucci"],"3-3":["Las Vegas"]},"it-lumio-luna":{"0-0":["Luna"],"0-1":["LUMIO","Agenzia Spaziale Europea"],"0-2":["Politecnico di Milano","Politecnico","Milano","DART"],"1-1":["Luna"],"1-2":["LUMIO-Cam","LUMIO"],"2-0":["GSTP","Agenzia Spaziale Europea"],"2-2":["Norvegia","Regno Unito","Svezia"],"2-3":["Argotec","Leonardo"],"3-2":["LUMIO","Politecnico","Francesco Topputo","Topputo"]},"es-gaia-datos":{"0-0":["Agencia Espacial Europea","Gaia"],"0-4":["Gaia"],"1-1":["Tierra"],"3-0":["Gaia"],"3-3":["Gaia","Tierra"]},"it-etna-aeroporto":{"0-1":["Nello Musumeci","Musumeci"],"0-2":["Musumeci","Catania","Etna"],"1-0":["Etna"],"3-1":["Vincenzo Bellini","Mezzogiorno"],"3-4":["Etna"]},"de-mieten-staedte":{"0-1":["München"]},"es-fotografa-oceanos":{"0-0":["Cristina Mittermeier","Mittermeier","Tierra"],"0-1":["ONU","Naciones Unidas"],"0-2":["Mittermeier"],"1-0":["Liga Internacional de Fotógrafos de Conservación"],"1-1":["Paul Nicklen","SeaLegacy"],"1-2":["Mittermeier"],"2-0":["Cristina Mittermeier","Mittermeier","Ciudad de México","Cuernavaca","Morelos"],"2-2":["National Geographic","TIME"],"2-3":["Instagram"],"3-0":["PNUMA"],"3-1":["Seychelles","Liga Mundial de Surf","Asha de Vos","Sri Lanka"],"3-4":["ONU"]},"fr-senegal-migration":{"0-0":["Sénégal"],"0-3":["Canaries","Espagne","Europe"],"1-0":["Sénégal","Bargny"],"1-2":["Bargny"],"2-0":["Africains","Europe"],"3-0":["Sénégal","Canaries"]},"fr-carpentier-coeur":{"0-0":["Alain Carpentier"],"1-1":["Paris"],"1-3":["France"],"3-0":["Alain Carpentier"],"3-3":["France"]},"ko-panda":{"0-0":["루이바오","후이바오","용인","에버랜드"],"0-1":["아이바오","러바오"],"2-0":["푸바오","중국"],"2-1":["푸바오"],"2-2":["푸바오","한국"],"2-3":["푸바오","중국"]},"ja-panda":{"0-0":["日本"]},"ko-jijin-yeonseup":{"2-1":["한국","경주","포항"]},"de-mond-esa":{"0-0":["ESA","Mond"],"0-1":["Mond"],"0-3":["Mond"],"1-1":["Mond"],"1-2":["Südpol"],"2-0":["ESA"],"2-1":["Erde"]},"it-argonaut-lander":{"0-0":["Europa","Luna"],"0-1":["Argonaut"],"0-3":["Luna"],"1-1":["Thales Alenia Space","Italia"],"2-0":["Argonaut"],"2-1":["Ariane"],"3-1":["Roma"],"3-3":["Argonaut"]},"es-palabra-ano":{"0-0":["Slopaganda","Universidad de Oxford","Oxford"],"0-3":["Oxford"],"1-0":["Slopaganda"],"2-0":["Oxford Languages","Oxford","Casper Grathwohl","Grathwohl"],"2-3":["Grathwohl"],"3-0":["Slopaganda"],"3-4":["Diccionario de Cambridge","Cambridge"]},"fr-estonie-frontiere":{"0-0":["Estonie","Russie"],"0-3":["Estonie","Russie"],"1-0":["Estonie","Europe"],"1-2":["Ukraine","Moscou"],"2-0":["Russie"],"3-0":["Narva"]},"it-azzurre-finlandia":{"0-0":["Italia","Finlandia"],"0-1":["Bolt Arena","Helsinki"],"0-2":["Finlandia"],"0-3":["Azzurre"],"1-0":["Lucia Di Guglielmo","Di Guglielmo"],"1-1":["Di Guglielmo"],"1-2":["Andrea Soncin"],"1-3":["Azzurre"],"2-0":["Iacovone","Taranto"],"2-1":["Azzurre","Mondiale"],"2-2":["Helsinki"],"2-3":["Italia","Bielorussia"],"3-0":["Coppa del Mondo","Brasile"],"3-2":["Italia","Mondiale"],"3-3":["Taranto"],"3-4":["Azzurre"]},"fr-voitures-electriques":{"0-0":["France","PFA"],"0-1":["France"],"0-2":["France"],"2-0":["Marie-Laure Nivot","AAA DATA"],"2-2":["Tesla Model Y","Renault 5","Renault","Renault Twingo IV","Peugeot"],"3-0":["Français"]},"de-studenten-ausland":{"0-2":["Indien","China","Türkei"],"0-3":["Deutsch"],"1-2":["Englisch"],"2-0":["Deutschland"]},"fr-sida-angola":{"0-1":["Angola"],"2-1":["Angola"],"3-0":["Angola"]},"ien-rubiks-robot":{"0-0":["Japan","Mitsubishi Electric","Mitsubishi","Guinness World Records"],"0-1":["Purdue University","Purdue","United States"],"0-3":["Mitsubishi Electric","Mitsubishi","Guinness World Records"],"1-2":["MELSEC MX Controller"],"2-0":["Mitsubishi","Purdue"],"2-2":["Geng Xuanyi","China"],"2-3":["Shigeo Amigasaya","Mitsubishi Electric","Mitsubishi","Nagoya Works"],"3-3":["Guinness World Records"]},"de-export-wirtschaft":{"1-0":["USA","Asien"],"1-1":["Deutschland"],"2-1":["Deutschland"],"2-2":["Asien"]},"fr-sarkozy-prison":{"0-0":["Nicolas Sarkozy"],"0-1":["Libye"],"0-2":["Nicolas Sarkozy"],"0-3":["Nicolas Sarkozy","République"],"0-4":["Libye"],"2-1":["France"],"3-0":["Nicolas Sarkozy"],"3-1":["Libye"],"3-2":["Libye","Mouammar Kadhafi"]},"fr-espagne-sanchez":{"0-0":["Pedro Sánchez"],"1-2":["Pedro Sánchez","PSOE"],"2-0":["Espagne"],"2-3":["Espagnols"],"3-0":["Pedro Sánchez","Espagnols"],"3-3":["Felipe VI"]},"es-autos-pequenos":{"0-0":["Selena Buse","Selena"],"0-1":["Citroën Ami"],"0-2":["Selena"],"1-0":["Francia"],"1-2":["Italia","Alemania","España"],"2-1":["Francia"],"2-2":["Europa"],"2-3":["Citroën Ami"],"3-0":["Marie-Laure Nivot"],"3-3":["Francia"],"3-4":["Aixam","Francia"]},"ja-sakura":{"0-0":["京都"],"2-0":["地球"],"2-2":["京都"],"2-3":["京都"],"3-2":["気象庁"]},"ko-gimjang":{"0-0":["한국"],"0-2":["유네스코"],"0-3":["한국"]},"ja-marason":{"0-0":["箱根駅伝","箱根"],"0-1":["東京","箱根"],"1-0":["箱根"],"1-2":["箱根"],"3-3":["箱根"]},"es-marquez-retiro":{"0-0":["Marc Márquez","Márquez","MotoGP"],"0-1":["Valencia"],"0-2":["Gran Premio de Valencia","Valencia","Circuito Ricardo Tormo"],"0-3":["Márquez"],"0-4":["Giacomo Agostini"],"1-1":["Márquez"],"1-3":["Ducati","Gran Premio de Valencia","Valencia"],"2-0":["Márquez","Ducati"],"2-3":["Gran Premio de Japón","Álex"],"3-0":["Márquez","MotoGP","Honda","Ducati"],"3-2":["Ducati"],"3-3":["Valencia"]},"de-alpen-winter":{"0-0":["Alpen"],"1-2":["Deutschland"],"2-0":["Bergwacht"],"2-2":["Bergwacht"]},"fr-france-economie":{"3-3":["Banque de France","France"]},"ja-robot-cafe":{"0-0":["東京","日本橋","日本"]},"ko-maraton":{"0-0":["서울마라톤","서울","아시아"],"0-1":["광화문","한강"]},"ja-shinkansen":{"0-0":["JR東日本","日本","東北新幹線","東北","E10系"],"0-1":["E5系"],"1-2":["東日本大震災","日本"],"3-1":["東北"]},"ko-gyoryu":{"0-0":["한국","일본"],"1-0":["한국","일본"],"1-1":["일본"],"2-0":["일본"],"2-1":["한국","일본"],"2-2":["한국","일본"]},"fr-thanksgiving-prix":{"0-0":["Américains","Thanksgiving"],"0-3":["Amérindiens"]},"bbc-cancer-drugs":{"0-1":["University of Cambridge","Cambridge"],"0-3":["Serena Nik-Zainal"],"1-1":["Cambridge","Early Cancer Institute"],"1-2":["UK","Genomes Project","Netherlands","Hartwig Medical Foundation"],"1-3":["US Food and Drug Administration","US"],"2-2":["NHS"]},"it-unicorn-colon":{"0-2":["UNICORN"],"0-3":["Nature Medicine","Nature"],"1-0":["Milano"],"2-3":["Filippo Pietrantonio"]},"ja-umi":{"0-0":["沖縄"],"1-0":["沖縄"],"1-1":["気象庁"]},"ja-tsuki":{"0-0":["日本","SLIM"],"0-1":["SLIM"],"0-3":["日本"],"3-0":["日本","インド"],"3-2":["地球"],"3-3":["日本"]},"it-pompei-cucina":{"0-0":["Pompei"],"0-1":["Casa della Regina Carolina"],"0-3":["Vesuvio"],"3-1":["Pompei"],"3-3":["Romani"]},"es-dormir-genes":{"0-0":["Aimee Pugh Bernard","Bernard"],"0-4":["Bernard"],"1-1":["Bernard"],"1-3":["FNSS"],"2-0":["FNSS"]},"bbc-bluefin-tuna":{"0-0":["British","UK"],"0-1":["WWF"],"0-2":["Living Planet Report"],"0-3":["Mike Barrett","WWF-UK","WWF","UK","BBC"],"1-0":["UK"],"2-0":["Zoological Society of London","London","WWF"],"2-3":["British"],"3-1":["Atlantic","Tokyo"]},"bbc-bayeux-tapestry":{"0-0":["British Museum","British","Bayeux Tapestry"],"0-1":["London"],"0-4":["Nicholas Cullinan","Cullinan","BBC"],"1-1":["Cullinan"],"2-1":["London"],"2-2":["Bayeux Tapestry","Norman","England","Battle of Hastings","Anglo-Saxon","Britain"],"3-0":["France","Britain"],"3-3":["Cullinan"]},"es-pinguino-nuevo":{"0-0":["Kerguelen","Índico"],"0-1":["Pygoscelis"],"1-4":["Kerguelen"],"2-2":["Frente Polar Antártico"],"3-0":["Communications Biology"],"3-2":["Daly Noll"],"3-3":["Rauri Bowie","Universidad de California en Berkeley","California","Berkeley"]},"bbc-roman-telescope":{"0-0":["Nasa","Florida"],"0-1":["Nasa"],"1-0":["Roman","Earth"],"1-1":["BBC","Moon","Earth"],"1-2":["Roman"],"1-3":["Roman"],"2-1":["Donald Trump"],"2-3":["Nancy Grace Roman","Roman","Nasa","Hubble Space Telescope","Hubble"],"3-0":["Roman","Hubble"],"3-1":["Hubble"],"3-2":["Roman"]},"ru-pogoda-sneg":{"0-0":["Гидрометцентра","Москву"],"1-0":["Москвы"],"3-2":["Москву"]},"ru-metro-poezd":{"0-0":["Замоскворецкой","Москва-2024","Москва"],"2-1":["Подмосковье"]},"ru-robot-cafe":{"0-0":["Казани"],"3-1":["Москвы","Санкт-Петербурга"]},"ru-elektromobili":{"0-0":["Автостат","России"],"3-0":["России"]},"ru-luna-stanciya":{"0-0":["России","Китая","Луне"],"0-1":["Луне","Луна-26","Луна","Луна-27"],"1-2":["Луны"],"1-3":["Землёй"],"2-3":["Луне"],"3-3":["Луну"]},"ru-panda-zoopark":{"0-0":["Московском","Катюша"],"0-1":["России"],"0-2":["Жуи","Диндин","Москву","Китая"],"0-3":["Китай","России"],"1-0":["Катюша"],"1-3":["Катюша"],"2-0":["Катюши"],"2-2":["Катюша"],"3-0":["Катюшу"],"3-3":["Катюша"]},"ru-shkolnye-obedy":{"0-0":["России"]},"ru-biblioteka-knigi":{"0-0":["России"]},"ru-marafon":{"0-0":["Москве"],"0-2":["Кремля","Москвы"]},"ru-ceny-produkty":{"0-0":["Росстата","России"]},"ru-volontery-reka":{"0-0":["России","Вода России"]},"ru-vrachi-zdorovie":{"0-0":["России"],"0-2":["Москве"]},"ru-fermery-urozhai":{"0-0":["России"],"3-1":["России"]},"ru-studenty-obmen":{"0-1":["Китая","Индии","Африки","Латинской Америки"],"3-0":["России"]},"ru-novyj-god":{"0-0":["Новый год","России"],"0-2":["Красной площади","Красной"],"1-0":["Деда Мороза"],"1-1":["Владивостока","Калининграда"],"1-2":["Деда Мороза"],"1-3":["Дед Мороз"],"2-0":["России","Новый год","Рождество"],"3-0":["Спасской","Кремля"]}};
+        const ARTICLES_SET = {
+          en: ['the', 'a', 'an'],
+          fr: ['le', 'la', 'les', 'un', 'une', 'des', 'du', 'l', 'au', 'aux'],
+          es: ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'del', 'al'],
+          it: ['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'nel', 'nello', 'nella', 'sul', 'sullo', 'sulla', 'al', 'allo', 'alla'],
+          de: ['der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'eines', 'am', 'im', 'ins', 'ans', 'zum', 'zur', 'beim', 'vom'],
+          ru: [], ko: [], ja: []
+        };
+        const CLITICS = { fr: ['l', 'd', 'j', 'n', 's', 'qu', 'c', 'm', 't'], it: ['l'], es: [], en: [], de: [], ru: [], ko: [], ja: [] };
+        // extra irregular equivalences (matcher-only): form -> lemma
+        const EXTRA_IRREG = {
+          en: { resold: 'resell', is: 'be', are: 'be', am: 'be', spent: 'spend', shot: 'shoot', slept: 'sleep', kept2: 'keep', dealt: 'deal', meant: 'mean', learnt: 'learn', burned: 'burn', dreamt: 'dream', wore2: 'wear', swore: 'swear', tore: 'tear', bore: 'bear', hid: 'hide', bit: 'bite', shook: 'shake', sank: 'sink', drank: 'drink', sang: 'sing', swam: 'swim', blew: 'blow', drew: 'draw', flew: 'fly', threw: 'throw', caught: 'catch', taught: 'teach', fought: 'fight', sought: 'seek', fed: 'feed', fled: 'flee', heard: 'hear', held2: 'hold', laid: 'lay', lain: 'lie', lay: 'lie', lied: 'lie', lit: 'light', rang: 'ring', rung: 'ring', shone: 'shine', shrank: 'shrink', spun: 'spin', stole: 'steal', stuck: 'stick', stung: 'sting', struck: 'strike', swung: 'swing', understood: 'understand', woke: 'wake', woken: 'wake', withdrew: 'withdraw', bound: 'bind', dug: 'dig', hung: 'hang', lent: 'lend', rent: 'rend', slid: 'slide', split2: 'split', spread2: 'spread', wound: 'wind' },
+          de: { wurden: 'werden', wurde: 'werden', ist: 'sein', sind: 'sein', behoben: 'beheben', ausgestorben: 'aussterben', darf: 'durfen', gingen: 'gehen', hohen: 'hoch', hohe: 'hoch', hoher: 'hoch', hohem: 'hoch', hohes: 'hoch', hoehere: 'hoch', bat: 'bitten', will: 'wollen', wird: 'werden', kamen: 'kommen', hilft: 'helfen', gab: 'geben', gibt: 'geben', ging: 'gehen', kam: 'kommen', war: 'sein', waren: 'sein', nahm: 'nehmen', sah: 'sehen', stand: 'stehen', lag: 'liegen', lief: 'laufen', fuhr: 'fahren', flog: 'fliegen', trug: 'tragen', hielt: 'halten', begann: 'beginnen', bekam: 'bekommen', verstand: 'verstehen', schlug: 'schlagen', zog: 'ziehen', stieg: 'steigen', sank: 'sinken', wuchs: 'wachsen', verlor: 'verlieren', fand: 'finden', las: 'lesen', schrieb: 'schreiben', sprach: 'sprechen', traf: 'treffen', warf: 'werfen', blieb: 'bleiben', hiess: 'heissen', liess: 'lassen', fiel: 'fallen', fielen: 'fallen', sass: 'sitzen', ass: 'essen', trank: 'trinken', schlief: 'schlafen', stiess: 'stossen', schwamm: 'schwimmen', sang: 'singen', sprang: 'springen', gewann: 'gewinnen', half: 'helfen', starb: 'sterben', brach: 'brechen', lud: 'laden', betrug: 'betragen', entschied: 'entscheiden', verglich: 'vergleichen', empfahl: 'empfehlen', riet: 'raten', schrie: 'schreien', schwieg: 'schweigen', stritt: 'streiten', log: 'luegen', betrog: 'betruegen', fror: 'frieren', roch: 'riechen', schob: 'schieben', schnitt: 'schneiden', biss: 'beissen', griff: 'greifen', pfiff: 'pfeifen', ritt: 'reiten', strich: 'streichen', wich: 'weichen', band: 'binden', verschwand: 'verschwinden', zwang: 'zwingen' },
+          es: { impuso: 'imponerse', impuso2: 'imponer', tuve: 'tener', muerto: 'morir', muere: 'morir', advirtio: 'advertir', obtuvo: 'obtener', consiguio: 'conseguir', impidio: 'impedir', surgio: 'surgir', convirtio: 'convertir', volvio: 'volver', pidio: 'pedir', sufrio: 'sufrir', tuvo: 'tener', hizo: 'hacer', puso: 'poner', dijo: 'decir', vino: 'venir', pudo: 'poder', quiso: 'querer', supo: 'saber', estuvo: 'estar', dio: 'dar', vio: 'ver', fue: 'ser', fueron: 'ser', produjo: 'producir', condujo: 'conducir', tradujo: 'traducir', trajo: 'traer', durmio: 'dormir', murio: 'morir', sintio: 'sentir', siguio: 'seguir', eligio: 'elegir', repitio: 'repetir', vistio: 'vestir', mintio: 'mentir', hirvio: 'hervir', frito: 'freir' },
+          fr: { meurent: 'mourir', meurt: 'mourir', mourut: 'mourir', doivent: 'devoir', doit: 'devoir', devrai: 'devoir', pouvait: 'pouvoir', peuvent: 'pouvoir', peut: 'pouvoir', voulait: 'vouloir', veut: 'vouloir', veulent: 'vouloir', aille: 'aller', aillent: 'aller', va: 'aller', vont: 'aller', ira: 'aller', iront: 'aller', allez: 'aller', allons: 'aller', vient: 'venir', viennent: 'venir', craignent: 'craindre', craint: 'craindre', crains: 'craindre', font: 'faire', fais: 'faire', faites: 'faire', ferai: 'faire', fera: 'faire', feront: 'faire', prises: 'prendre', prend: 'prendre', prennent: 'prendre', a: 'avoir', ont: 'avoir', est: 'etre', sont: 'etre', fut: 'etre', ete: 'etre', fait: 'faire', dit: 'dire', mis: 'mettre', pris: 'prendre', vu: 'voir', pu: 'pouvoir', voulu: 'vouloir', su: 'savoir', venu: 'venir', devenu: 'devenir', tenu: 'tenir', ouvert: 'ouvrir', offert: 'offrir', ecrit: 'ecrire', lu: 'lire', recu: 'recevoir', repondu: 'repondre', connu: 'connaitre', cru: 'croire', bu: 'boire', conduit: 'conduire', produit: 'produire', traduit: 'traduire', permis: 'permettre', obtient: 'obtenir' },
+          ru: {}, it: { terra: 'tenersi', terro: 'tenere', tengono: 'tenere', tiene: 'tenere', fanno: 'fare', fa: 'fare', fai: 'fare', fanno2: 'fare', vogliono: 'volere', vuole: 'volere', voglio: 'volere', prevarranno: 'prevalere', prevale: 'prevalere', scesa: 'scendere', sceso: 'scendere', rimasti: 'rimanere', rimasto: 'rimanere', rimasta: 'rimanere', potrebbero: 'potere', potrebbe: 'potere', possono: 'potere', puo: 'potere', diffuso: 'diffondere', diffusa: 'diffondere', avra: 'avere', saranno: 'essere', stato: 'essere', stata: 'essere', stati: 'essere', detto: 'dire', fatto: 'fare', dato: 'dare', andato: 'andare', venuto: 'venire', uscito: 'uscire', aperto: 'aprire', chiuso: 'chiudere', letto: 'leggere', scritto: 'scrivere', messo: 'mettere', preso: 'prendere', visto: 'vedere', chiesto: 'chiedere', risposto: 'rispondere', scelto: 'scegliere', corso: 'correre', vinto: 'vincere', perso: 'perdere', morto: 'morire', nato: 'nascere', cresciuto: 'crescere', diventato: 'diventare', riuscito: 'riuscire', potuto: 'potere', voluto: 'volere', dovuto: 'dovere', saputo: 'sapere', tenuto: 'tenere', ottenuto: 'ottenere' }, ko: {}, ja: {}
+        };
+        function commonPrefix(a, b) { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; }
+        function stemRule(a, b) {
+          const cp = commonPrefix(a, b), mn = Math.min(a.length, b.length);
+          return (cp >= 4 && cp >= 0.6 * mn) || (cp >= 3 && cp >= 0.6 * mn && mn >= 4);
+        }
+        // Russian light stemmer
+        function ruStem(w) {
+          let s = w.replace(/ся$/, '').replace(/сь$/, '');
+          const ends = ['иями', 'ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ом', 'ем', 'ой', 'ей', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ый', 'ий', 'ов', 'ев', 'ам', 'ям', 'ах', 'ях', 'ию', 'ией', 'ии', 'ией', 'ать', 'ять', 'еть', 'ить', 'ает', 'яет', 'еет', 'ит', 'ают', 'яют', 'еют', 'ут', 'ют', 'ешь', 'ешь', 'ет', 'ете', 'ем', 'у', 'ю', 'а', 'я', 'е', 'и', 'о', 'ы', 'й', 'ь', 'л', 'ла', 'ло', 'ли', 'ешь'];
+          for (let k = 0; k < 3; k++) {
+            let done = true;
+            for (const e of ends) { if (s.length - e.length >= 3 && s.endsWith(e)) { if ((e === 'л' || e === 'ла' || e === 'ло' || e === 'ли') && s.length - e.length < 4) continue; if (e.length === 1 && s.length - 1 < 4) continue; s = s.slice(0, -e.length); done = false; break; } }
+            if (done) break;
+          }
+          return s;
+        }
+        const RU_PAIRS = [['прийти', 'прид'], ['прийти', 'приш'], ['стать', 'стан'], ['лететь', 'лет'], ['лететь', 'полет'], ['смочь', 'смог'], ['прятать', 'пряч'], ['сон', 'сн'], ['сдаваться', 'сда'], ['угол', 'угл'], ['тихий', 'тиш'], ['конец', 'конц'], ['будущее', 'будущ'], ['оставаться', 'оста'], ['москва', 'москв'], ['россия', 'росси'], ['сыпать', 'сыпл'], ['вырасти', 'вырос'], ['искать', 'ищ'], ['пить', 'пь'], ['свой', 'сво'], ['печь', 'пек'], ['друг', 'друз'], ['есть', 'ест'], ['один', 'одн'], ['сегодня', 'сегодня']];
+        function ruMatch(a, b) {
+          if (a === b) return true;
+          for (const pr of RU_PAIRS) {
+            if ((a === pr[0] && b.indexOf(pr[1]) === 0) || (b === pr[0] && a.indexOf(pr[1]) === 0)) return true;
+            const sa0 = ruStem(a), sb0 = ruStem(b);
+            if ((sa0 === pr[0] && sb0.indexOf(pr[1]) === 0) || (sb0 === pr[0] && sa0.indexOf(pr[1]) === 0)) return true;
+          }
+          const sa = ruStem(a).replace(/ё/g, 'е'), sb = ruStem(b).replace(/ё/g, 'е');
+          if (sa === sb) return true;
+          if (sa.length >= 4 && sb.length >= 4 && (sa.indexOf(sb) >= 0 || sb.indexOf(sa) >= 0)) return true;
+          if (sa.length >= 3 && sb.length >= 3 && (sa.indexOf(sb) === 0 || sb.indexOf(sa) === 0) && Math.max(sa.length, sb.length) <= 5) return true;
+          const cp = commonPrefix(sa, sb);
+          if (cp >= 4 && cp >= 0.6 * Math.min(sa.length, sb.length)) return true;
+          // fleeting vowel: delete е/о in penultimate position
+          const fl = w => w.length > 3 ? [w.slice(0, -2) + w.slice(-1)] : [];
+          const va = [sa].concat(fl(sa)), vb = [sb].concat(fl(sb));
+          for (const x of va) for (const y of vb) if (x === y) return true;
+          return false;
+        }
+        // Korean candidate dictionary forms
+        function hangulDecomp(ch) {
+          if (!ch) return null;
+          const code = ch.charCodeAt(0) - 0xAC00;
+          if (code < 0 || code > 11171) return null;
+          return { cho: Math.floor(code / 588), jung: Math.floor((code % 588) / 28), jong: code % 28 };
+        }
+        function hangulCompose(cho, jung, jong) { return String.fromCharCode(0xAC00 + (cho * 21 + jung) * 28 + jong); }
+        function koStripJong(w, jongIdx) {
+          if (!w) return w;
+          const last = w[w.length - 1], d = hangulDecomp(last);
+          if (!d || d.jong !== jongIdx) return w;
+          return w.slice(0, -1) + hangulCompose(d.cho, d.jung, 0);
+        }
+        function koCandidates(w, depth) {
+          const set = new Set([w]);
+          if (!depth && w.length >= 3) {
+            koCandidates(w.slice(0, -1), 1).forEach(v => set.add(v));
+            if (w.length >= 4) koCandidates(w.slice(0, -2), 1).forEach(v => set.add(v));
+          }
+          tokenVariantSet(w, 'ko').forEach(v => set.add(v));
+          const add = x => { if (x && x.length >= 1) set.add(x); };
+          let m;
+          if ((m = w.match(/^(.*)(입니다|합니다|됩니다|습니다|ㅂ니다|니다)$/))) {
+            let base = koStripJong(m[1], 17); // strip ㅂ jongseong
+            add(base); add(base + '다'); add(base + '이다');
+            // ㄹ-irregular verbs: 돕니다 -> 돌다 (stem regains ㄹ)
+            if (base) {
+              const dL = hangulDecomp(base[base.length - 1]);
+              if (dL && dL.jong === 0) { const lb = base.slice(0, -1) + hangulCompose(dL.cho, dL.jung, 8); add(lb + '다'); add(lb); }
+            }
+            if (m[2] === '입니다') add(m[1] + '이다');
+            if (m[2] === '합니다') add(m[1] + '하다');
+            if (m[2] === '됩니다') add(m[1] + '되다');
+          }
+          if ((m = w.match(/^(.*)세요$/))) { add(m[1]); add(m[1] + '다'); }
+          if ((m = w.match(/^(.*)요$/)) && w.length > 2) { add(m[1]); add(m[1] + '다'); }
+          if ((m = w.match(/^(.*)(았|었|였)(다|습니다|어요)?$/))) { add(m[1] + '다'); add(m[1]); }
+          // ㄹ jongseong (future/attributive): 그칠->그치다, 낼->내다, 열->열다 handled by prefix too
+          const lstripped = koStripJong(w, 8);
+          if (lstripped !== w) { add(lstripped + '다'); add(lstripped); }
+          if (w.indexOf('해졌') >= 0) { add(w.replace(/해졌.*$/, '하다')); add(w.replace(/해졌.*$/, '해지다')); }
+          if (w.indexOf('해지') >= 0) add(w.replace(/해지.*$/, '해지다'));
+          if (/^(.*)하지$/.test(w)) add(w + '다');
+          if ((m = w.match(/^(.*)(어서|아서|여서|고|며|면|지만|도록|려고|러|게|지|은|는|을|ㄴ|던)$/))) { add(m[1] + '다'); add(m[1]); const l2 = koStripJong(m[1], 8); if (l2 !== m[1]) add(l2 + '다'); const d0 = hangulDecomp(m[1][m[1].length - 1]); if (d0 && d0.jong === 0) { const bp = m[1].slice(0, -1) + hangulCompose(d0.cho, d0.jung, 17); add(bp + '다'); add(bp); const lp = m[1].slice(0, -1) + hangulCompose(d0.cho, d0.jung, 8); add(lp + '다'); add(lp); } }
+          // syllable-level attributive endings: final ㄴ jongseong (다친->다치다, 깨끗해진->깨끗해지다)
+          {
+            const dN = hangulDecomp(w[w.length - 1]);
+            if (dN && dN.jong === 4 && w.length >= 2) { const stem = koStripJong(w, 4); add(stem + '다'); add(stem); const dS = hangulDecomp(stem[stem.length - 1]); if (dS && dS.jong === 0) { add(stem.slice(0, -1) + hangulCompose(dS.cho, dS.jung, 8) + '다'); } }
+            // plain present ㄴ다/는다: 한다->하다, 먹는다->먹다
+            if (w.length >= 2 && w.endsWith('다')) { const pv = hangulDecomp(w[w.length - 2]); if (pv && pv.jong === 4) add(koStripJong(w.slice(0, -1), 4) + '다'); }
+            // ㄷ-irregular: 들으면 -> 듣다
+            if (/^들(으|었|어)/.test(w)) add('듣다');
+            // 르-irregular past: 달랐다고 -> 다르다고 -> 다르다 (syllable-level: Xㄹ + 랐 -> X + 르)
+            for (let i2 = 0; i2 + 1 < w.length; i2++) {
+              const dA = hangulDecomp(w[i2]), dB = hangulDecomp(w[i2 + 1]);
+              if (dA && dA.jong === 8 && dB && (w[i2 + 1] === '랐' || w[i2 + 1] === '렸')) {
+                const t2 = w.slice(0, i2) + hangulCompose(dA.cho, dA.jung, 0) + hangulCompose(5, 18, 0) + w.slice(i2 + 2);
+                add(t2);
+                koCandidates(t2, 1).forEach(v => add(v));
+                break;
+              }
+            }
+            if (w.endsWith('는다') && w.length >= 3) add(w.slice(0, -2) + '다');
+            // auxiliary 들 verbs: 줄어들다 -> 줄다
+            if (/어들다$/.test(w)) add(w.replace(/어들다$/, '다'));
+            if (/아들다$/.test(w)) add(w.replace(/아들다$/, '다'));
+            // 아졌/어졌 contractions of 아지다/어지다
+            if (w.indexOf('아졌') >= 0) add(w.replace(/아졌.*$/, '아지다'));
+            if (w.indexOf('어졌') >= 0) add(w.replace(/어졌.*$/, '어지다'));
+            // ㅂ-irregular adjectives: 어두운 -> 어둡다 (운 syllable reverses to ㅂ jongseong on previous syllable)
+            if (w.length >= 2 && w[w.length - 1] === '운') {
+              const dP = hangulDecomp(w[w.length - 2]);
+              if (dP && dP.jong === 0) { add(w.slice(0, -2) + hangulCompose(dP.cho, dP.jung, 17) + '다'); }
+            }
+            // general 니다 ending at syllable level: 한다 -> 하다
+            if (w.length >= 3 && w.endsWith('니다')) { const base2 = w.slice(0, -2); add(base2 + '다'); add(koStripJong(base2, 17) + '다'); add(base2); }
+            // standalone 서 connective (나서->나다, 가서->가다)
+            if (w.length <= 3 && w.endsWith('서') && w.length >= 2) { add(w.slice(0, -1) + '다'); }
+            if (w.endsWith('나서')) add(w.slice(0, -2) + '나다');
+            // 은 attributive syllable: 모은 -> 모으다/모다
+            if (w.length >= 2 && w[w.length - 1] === '은') { const stem3 = w.slice(0, -1); add(stem3 + '으다'); add(stem3 + '다'); }
+            // 려 contraction of 리+어: 밀려서 -> 밀리다
+            if (w.indexOf('려') >= 0) { add(w.replace(/려서$/, '리다')); add(w.replace(/려$/, '리다')); add(w.replace(/려$/, '리')); }
+            // 혀 = 히+어 contraction: 익혀 -> 익히다
+            if (w.endsWith('혀')) { add(w.slice(0, -1) + '히다'); add(w.slice(0, -1) + '히'); }
+          }
+          if (w === '온') add('오다');
+          if (w === '온다') add('오다');
+          if (w === '와') add('오다');
+          if (w === '간') add('가다');
+          if (w === '된') add('되다');
+          if (w === '할') add('하다');
+          if (w === '한') add('하다');
+          return set;
+        }
+        const KO_INIT_SWAPS = [['년', '연'], ['녀', '여'], ['뇨', '요'], ['뉴', '유'], ['니', '이'], ['라', '나'], ['로', '노'], ['루', '누'], ['력', '역'], ['례', '예'], ['량', '양'], ['령', '영'], ['련', '연'], ['률', '율'], ['림', '임'], ['랑', '앙']];
+        function koMatch(a, b) {
+          if (a !== b) {
+            // strip leading numerals/latin from tokens (2030년대에 ~ 연대)
+            const aH = a.replace(/^[^가-힣]+/, ''), bH = b.replace(/^[^가-힣]+/, '');
+            if ((aH && aH !== a) || (bH && bH !== b)) { if (aH && bH && koMatch(aH, bH)) return true; }
+            for (const sw of KO_INIT_SWAPS) {
+              if (a[0] === sw[0] && b === sw[1] + a.slice(1)) return true;
+              if (a[0] === sw[1] && b === sw[0] + a.slice(1)) return true;
+              if (b[0] === sw[0] && a === sw[1] + b.slice(1)) return true;
+              if (b[0] === sw[1] && a === sw[0] + b.slice(1)) return true;
+            }
+            // substring containment (particles/numerals attached in sentence tokens)
+            if (a.length >= 1 && b.length > a.length && b.indexOf(a) >= 0) return true;
+            if (b.length >= 1 && a.length > b.length && a.indexOf(b) >= 0) return true;
+          }
+          const ca = koCandidates(a), cb = koCandidates(b);
+          for (const x of ca) if (cb.has(x)) return true;
+          // initial-sound-law equivalence across candidate forms (년대에 -> 년대 ~ 연대)
+          for (const x of ca) for (const y of cb) {
+            if (x === y) return true;
+            if (x.length === y.length && x.length >= 2) {
+              for (const sw of KO_INIT_SWAPS) {
+                if (x[0] === sw[0] && y === sw[1] + x.slice(1)) return true;
+                if (x[0] === sw[1] && y === sw[0] + x.slice(1)) return true;
+              }
+            }
+          }
+          // stem containment: dictionary stem (minus 다/이다/하다 tail) as prefix
+          const stem = t => t.replace(/(하다|이다|되다|다)$/, '');
+          const sa = stem(a), sb = stem(b);
+          if (sa && sb && (sa === sb)) return true;
+          if (sa.length >= 2 && b.indexOf(sa) === 0) return true;
+          if (sb.length >= 2 && a.indexOf(sb) === 0) return true;
+          // 하->해 alternation
+          if (sa.replace(/하$/, '해') === sb.replace(/하$/, '해') && sa.length >= 2) return true;
+          return false;
+        }
+        // strict pass: exact form or paradigm-variant equality only (no stems/compounds)
+        const FR_POSS_SET = ['mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs'];
+        function tokenMatchStrict(a, b, lang) {
+          if (a === b) return true;
+          const sa = tokenVariantSet(a, lang), sb = tokenVariantSet(b, lang);
+          for (const v of sa) if (sb.indexOf(v) >= 0) return true;
+          const ir = EXTRA_IRREG[lang] || {};
+          if (ir[a] && (ir[a] === b || sb.indexOf(ir[a]) >= 0)) return true;
+          if (ir[b] && (ir[b] === a || sa.indexOf(ir[b]) >= 0)) return true;
+          if (ir[a] && ir[b] && ir[a] === ir[b]) return true;
+          if (lang === 'fr') {
+            if (((a === 'au' || a === 'aux') && b === 'a') || ((b === 'au' || b === 'aux') && a === 'a')) return true;
+            if (((a === 'du' || a === 'des') && b === 'de') || ((b === 'du' || b === 'des') && a === 'de')) return true;
+            if ((a === 'd' && b === 'de') || (b === 'd' && a === 'de')) return true;
+            if (FR_POSS_SET.indexOf(a) >= 0 && FR_POSS_SET.indexOf(b) >= 0) return true;
+          }
+          if (lang === 'es') { if ((a === 'del' && b === 'de') || (a === 'de' && b === 'del') || (a === 'al' && b === 'a') || (a === 'a' && b === 'al')) return true; }
+          if (lang === 'it') { const IT_CONTR_S = { del: 'di', dello: 'di', della: 'di', dei: 'di', degli: 'di', delle: 'di', al: 'a', allo: 'a', alla: 'a', ai: 'a', agli: 'a', alle: 'a', dal: 'da', dallo: 'da', dalla: 'da', dai: 'da', dagli: 'da', dalle: 'da', nel: 'in', nello: 'in', nella: 'in', nei: 'in', negli: 'in', nelle: 'in', sul: 'su', sullo: 'su', sulla: 'su', sui: 'su', sugli: 'su', sulle: 'su', ad: 'a', ed: 'e' }; const ia = IT_CONTR_S[a], ib = IT_CONTR_S[b]; if (ia && ia === b) return true; if (ib && ib === a) return true; }
+          return false;
+        }
+        function tokenMatch(a, b, lang) {
+          if (a === b) return true;
+          const va = tokenVariantSet(a, lang), vb = tokenVariantSet(b, lang);
+          for (const x of va) if (vb.indexOf(x) >= 0) return true;
+          const ir = EXTRA_IRREG[lang] || {};
+          if (ir[a] && (ir[a] === b || vb.indexOf(ir[a]) >= 0)) return true;
+          if (ir[b] && (ir[b] === a || va.indexOf(ir[b]) >= 0)) return true;
+          if (ir[a] && ir[b] && ir[a] === ir[b]) return true;
+          if (ir[a] && ir[a] === (b || '').replace(/si$/, '') && lang === 'it') return true;
+          if (lang === 'ru') return ruMatch(a, b);
+          if (lang === 'ko') return koMatch(a, b);
+          if (lang === 'fr') {
+            if ((a === 'au' || a === 'aux') && b === 'a') return true;
+            if ((b === 'au' || b === 'aux') && a === 'a') return true;
+            if ((a === 'du' || a === 'des') && b === 'de') return true;
+            if ((b === 'du' || b === 'des') && a === 'de') return true;
+            if (a === 'd' && b === 'de') return true;
+            if (b === 'd' && a === 'de') return true;
+            // possessive determiners vary with the subject (sa chance / leur chance)
+            const FR_POSS = ['mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs'];
+            if (FR_POSS.indexOf(a) >= 0 && FR_POSS.indexOf(b) >= 0) return true;
+          }
+          if (lang === 'es') {
+            if (a === 'del' && b === 'de') return true;
+            if (b === 'del' && a === 'de') return true;
+            if (a === 'al' && b === 'a') return true;
+            if (b === 'al' && a === 'a') return true;
+          }
+          if (lang === 'it') {
+            const IT_CONTR = { del: 'di', dello: 'di', della: 'di', dei: 'di', degli: 'di', delle: 'di', al: 'a', allo: 'a', alla: 'a', ai: 'a', agli: 'a', alle: 'a', dal: 'da', dallo: 'da', dalla: 'da', dai: 'da', dagli: 'da', dalle: 'da', nel: 'in', nello: 'in', nella: 'in', nei: 'in', negli: 'in', nelle: 'in', sul: 'su', sullo: 'su', sulla: 'su', sui: 'su', sugli: 'su', sulle: 'su', ad: 'a', ed: 'e' };
+            if (IT_CONTR[a] && IT_CONTR[a] === b) return true;
+            if (IT_CONTR[b] && IT_CONTR[b] === a) return true;
+            // verb stem comparison: strip infinitive/ending suffixes
+            const itStem = w => w.replace(/(arsi|ersi|irsi|are|ere|ire|ando|endo|ano|ono|ava|evo|erà|ara|ira|erai|erei|erei|ato|eto|ito|uto|a|e|i|o)$/, '');
+            const sa = itStem(a), sb = itStem(b);
+            if (sa && sa === sb && sa.length >= 3) return true;
+            if (sa.length >= 3 && sb.length >= 3 && (sa.indexOf(sb) === 0 || sb.indexOf(sa) === 0)) return true;
+            if (sa.length >= 4 && sb.length >= 4 && commonPrefix(sa, sb) >= 4 && commonPrefix(sa, sb) >= 0.7 * Math.min(sa.length, sb.length)) return true;
+            // reflexive -si forms
+            if (a.replace(/si$/, '') === b || b.replace(/si$/, '') === a) return true;
+          }
+          if (lang === 'de') {
+            // separable verb with zu infix: einzuplanen matches einplanen
+            const prefs = ['aus', 'ein', 'an', 'ab', 'auf', 'mit', 'nach', 'vor', 'zu', 'um', 'weg', 'fort', 'los', 'bei', 'her', 'hin', 'fest', 'teil', 'statt', 'frei', 'bereit', 'sicher', 'weiter', 'zurück', 'zusammen', 'vorbei', 'entgegen', 'hinterher'];
+            for (const pf of prefs) {
+              if (b.indexOf(pf) === 0 && b.length > pf.length + 2 && a === pf + 'zu' + b.slice(pf.length)) return true;
+              if (a.indexOf(pf) === 0 && a.length > pf.length + 2 && b === pf + 'zu' + a.slice(pf.length)) return true;
+            }
+            // compounds: Wintermonate contains monat
+            if (a.length >= 4 && b.length >= 4 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return true;
+          }
+          if (stemRule(a, b)) return true;
+          return false;
+        }
+        
+        const TOKRE = /[0-9A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0400-\u04FF\u1100-\u11FF\u3040-\u30FF\uAC00-\uD7A3\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]+/g;
+        function tokenize(text) {
+          const toks = []; let m; TOKRE.lastIndex = 0;
+          while ((m = TOKRE.exec(text))) {
+            keyNorm(m[0]).split(' ').filter(Boolean).forEach(nt => toks.push({ raw: m[0], norm: nt, start: m.index, end: m.index + m[0].length }));
+          }
+          return toks;
+        }
+        function normJoinMap(text) {
+          let joined = '', map = [];
+          for (let i = 0; i < text.length; i++) {
+            const c = keyNorm(text[i]).replace(/ /g, '');
+            for (const ch of c) { joined += ch; map.push(i); }
+          }
+          return { joined, map };
+        }
+        function buildPattern(phrase, lang) {
+          let ptoks = tokensOf(phrase);
+          const hasAB = /(^|\s)[AB](\s|$)/.test(phrase); // "turn A into B" style placeholders
+          if (hasAB) {
+            const pat = [];
+            ptoks.forEach(t => {
+              if (t === 'a' || t === 'b') { pat.push({ type: 'anyN' }); return; }
+              pat.push({ type: 'tok', tok: t });
+            });
+            return { pat, hadArticle: false };
+          }
+          // drop tokens inside parentheses in the raw phrase (context hints like "(news)")
+          const parenMatch = phrase.match(/\(([^)]*)\)/);
+          let parenToks = [];
+          if (parenMatch) parenToks = tokensOf(parenMatch[1]);
+          const pat = [];
+          let hadArticle = false;
+          ptoks.forEach((t, i) => {
+            if (/[\u3400-\u4dbf\u4e00-\u9fff]/.test(t)) return; // CJK pattern annotations like 时间
+            if (parenToks.indexOf(t) >= 0 && parenMatch) { parenToks.splice(parenToks.indexOf(t), 1); return; }
+            if (i === 0 && ptoks.length > 1 && (ARTICLES_SET[lang] || []).indexOf(t) >= 0) { hadArticle = true; return; }
+            if (i === 0 && ptoks.length > 1 && (CLITICS[lang] || []).indexOf(t) >= 0) { hadArticle = true; return; }
+            if (i === 0 && ptoks.length > 1 && lang === 'fr' && t === 'se') { hadArticle = true; return; }
+            if (t === 'sb' || t === 'qqn' || t === 'qn' || t === 'qch' || t === 'qqch' || t === 'qc') { pat.push({ type: 'any1' }); return; }
+            if (t === 'sth' || t === 'qqch' || t === 'qc') { pat.push({ type: 'anyN' }); return; }
+            if (t === 'one' && i + 1 < ptoks.length && ptoks[i + 1] === 's') { pat.push({ type: 'any1' }); ptoks[i + 1] = '__skip__'; return; }
+            if (t === '__skip__') return;
+            if ((t === 'do' || t === 'doing') && i + 1 < ptoks.length && (ptoks[i + 1] === 'sth' || ptoks[i + 1] === 'qqch')) return; // merged into anyN at sth
+            pat.push({ type: 'tok', tok: t });
+          });
+          // fr: trailing generic "faire" (a placeholder for any infinitive) -> any verb
+          if (lang === 'fr' && pat.length >= 2 && pat[pat.length - 1].type === 'tok' && pat[pat.length - 1].tok === 'faire') {
+            pat[pat.length - 1] = { type: 'any1' };
+          }
+          return { pat, hadArticle };
+        }
+        let ACTIVE_TM = null;
+        function tmMatch(a, b, lang) { return (ACTIVE_TM || tokenMatch)(a, b, lang); }
+        function matchPattern(hay, pat, lang, maxGap) {
+          const clit = CLITICS[lang] || [];
+          const art = ARTICLES_SET[lang] || [];
+          // recursive backtracking
+          function rec(pi, hi, gapUsed) {
+            if (pi === pat.length) return hi;
+            const m = pat[pi];
+            if (m.type === 'tok') {
+              // option: match here (clitics in hay may themselves be the target, e.g. fr de vs d')
+              if (hi < hay.length && tmMatch(hay[hi].norm, m.tok, lang)) {
+                const r = rec(pi + 1, hi + 1, 0);
+                if (r !== null) return r;
+              }
+              // option: skip a clitic in hay for free (l', d', s' elisions carry no pattern token)
+              if (hi < hay.length && clit.indexOf(hay[hi].norm) >= 0) {
+                const r = rec(pi, hi + 1, gapUsed);
+                if (r !== null) return r;
+              }
+              // option: skip this pattern token if it's an article/determiner
+              if (art.indexOf(m.tok) >= 0 || m.tok === 'a' || m.tok === 'the') {
+                const r = rec(pi + 1, hi, 0);
+                if (r !== null) return r;
+              }
+              // option: gap — skip hay tokens (not before first matched token); last pattern token may search further
+              const lim = (pi === pat.length - 1) ? Math.max(maxGap, 6) : maxGap;
+              if (pi > 0 && gapUsed < lim && hi < hay.length) {
+                const r = rec(pi, hi + 1, gapUsed + 1);
+                if (r !== null) return r;
+              }
+              return null;
+            }
+            if (m.type === 'any1') {
+              for (const take of [1, 0]) {
+                if (hi + take <= hay.length) { const r = rec(pi + 1, hi + take, 0); if (r !== null) return r; }
+              }
+              return null;
+            }
+            // anyN
+            for (let take = 1; take <= 6; take++) {
+              if (hi + take > hay.length) break;
+              const r = rec(pi + 1, hi + take, 0);
+              if (r !== null) return r;
+            }
+            if (pi === pat.length - 1) { // trailing anyN may take the rest (bounded)
+              return hay.length;
+            }
+            return null;
+          }
+          for (let s = 0; s < hay.length; s++) {
+            const end = rec(0, s, 0);
+            if (end !== null && end > s) return [s, end];
+          }
+          return null;
+        }
+        function findPhraseSpans(sentText, phrase, lang) {
+          // slash alternation phrases ("opening / closing", "faux / fausse"): match each alternative separately
+          if (/ \/ /.test(phrase) && lang !== 'ja') {
+            const alts = phrase.split(' / ').map(x => x.trim()).filter(Boolean);
+            if (alts.length >= 2 && alts.every(x => tokensOf(x).length <= 3)) {
+              const spans = [];
+              alts.forEach(al => { const s = findPhraseSpan1(sentText, al, lang); if (s) spans.push(s); });
+              return spans.length ? spans : null;
+            }
+          }
+          const s = findPhraseSpan1(sentText, phrase, lang);
+          if (s) return [s];
+          // discontinuous fallback (German split verbs/passives, French passive reorder):
+          // all content tokens of the phrase occur within a short window, in any order -> highlight each part
+          if (lang !== 'ja') {
+            const hay = tokenize(sentText);
+            const built = buildPattern(phrase, lang);
+            const FUNC = new Set(['um', 'a', 'de', 'di', 'da', 'in', 'su', 'con', 'per', 'tra', 'fra', 'zu', 'an', 'am', 'im', 'von', 'vom', 'zum', 'zur', 'bei', 'nach', 'vor', 'mit', 'ohne', 'fur', 'en', 'el', 'la', 'le', 'les', 'il', 'lo', 'gli', 'un', 'una', 'the', 'of', 'to', 'se', 'si', 'sich', 'au', 'aux', 'du', 'des', 'del', 'della', 'delle', 'al', 'alla', 'e', 'y', 'o', 'u', 'et', 'und', 'oder', 'que', 'che', 'par', 'pour', 'sur', 'dans', 'avec', 'sans', 'sous', 'vers', 'chez']);
+            const content = built.pat.filter(m => m.type === 'tok' && !FUNC.has(m.tok));
+            if (content.length >= 2 && content.length <= 4) {
+              const pos = [];
+              let okAll = true;
+              content.forEach(m => {
+                let found = -1;
+                hay.forEach((h, i) => { if (found < 0 && tokenMatch(h.norm, m.tok, lang)) found = i; });
+                if (found < 0) okAll = false; else pos.push(found);
+              });
+              if (okAll && Math.max.apply(null, pos) - Math.min.apply(null, pos) <= 9) {
+                return pos.sort((x, y) => x - y).map(i => [hay[i].start, hay[i].end]);
+              }
+            }
+          }
+          return null;
+        }
+        function findPhraseSpan(sentText, phrase, lang) { const r = findPhraseSpans(sentText, phrase, lang); return r ? r[0] : null; }
+        function findPhraseSpan1(sentText, phrase, lang) {
+          if (lang === 'ja') return findJaSpan(sentText, phrase);
+          const hay = tokenize(sentText);
+          let built = buildPattern(phrase, lang);
+          let pat = built.pat, hadArticle = built.hadArticle;
+          if (!pat.length || !hay.length) return null;
+          const hasEllipsis = /…|\.\.\./.test(phrase);
+          ACTIVE_TM = tokenMatchStrict;
+          let r = matchPattern(hay, pat, lang, hasEllipsis ? 4 : 2);
+          ACTIVE_TM = null;
+          if (!r) r = matchPattern(hay, pat, lang, hasEllipsis ? 4 : 2);
+          if (!r && lang === 'de' && pat.length >= 2 && pat[0].type === 'tok' && pat[0].tok === 'sich') {
+            // reflexive order swap: "Kinder freuen sich" for pattern "sich freuen"
+            const swapped = [pat[1], pat[0]].concat(pat.slice(2));
+            r = matchPattern(hay, swapped, lang, 2);
+          }
+          if (!r && pat.length >= 2 && pat[0].type === 'tok' && ['have', 'be', 'etre', 'avoir', 'sein', 'haben', 'werden', 'ser', 'estar', 'essere', 'avere'].indexOf(pat[0].tok) >= 0) {
+            r = matchPattern(hay, pat.slice(1), lang, 2); // light-verb dropped in sentence (nominal style)
+          }
+          if (!r && pat.length >= 2 && pat[pat.length - 1].type === 'tok' && ['de', 'a', 'di', 'da', 'in', 'con', 'per', 'su', 'of', 'to', 'von', 'zu', 'an', 'am', 'im', 'bei', 'en', 'y', 'e', 'o', 'u', 'et', 'und', 'que', 'che', 'pour', 'par', 'sur', 'dans', 'avec', 'se', 'le', 'la', 'the'].indexOf(pat[pat.length - 1].tok) >= 0) {
+            r = matchPattern(hay, pat.slice(0, -1), lang, 2); // trailing function word absent in sentence (à bord de -> à bord)
+          }
+          if (!r && /…$|\.\.\.$/.test(phrase.trim()) && pat.length >= 2) {
+            // trailing ellipsis: the last pattern token(s) may be absent in the sentence
+            for (let cut = pat.length - 1; cut >= 1 && !r; cut--) r = matchPattern(hay, pat.slice(0, cut), lang, 2);
+          }
+          if (!r && pat.length === 2 && pat[0].type === 'tok' && pat[1].type === 'tok' && ['time', 'money'].indexOf(pat[1].tok) >= 0) {
+            r = matchPattern(hay, pat.slice(0, 1), lang, 0); // "spend time" -> highlight the verb alone
+          }
+          if (!r) {
+            // de separable verb special-case: single token like ausfallen -> prefix token + stem token anywhere
+            if (lang === 'de' && pat.length === 1 && pat[0].type === 'tok') {
+              const prefs = ['aus', 'ein', 'an', 'ab', 'auf', 'mit', 'nach', 'vor', 'zu', 'um', 'weg', 'fort', 'los', 'bei', 'her', 'hin'];
+              for (const pf of prefs) {
+                if (pat[0].tok.indexOf(pf) === 0 && pat[0].tok.length > pf.length + 3) {
+                  const rest = pat[0].tok.slice(pf.length);
+                  let iPf = -1, iRest = -1;
+                  hay.forEach((h, i) => { if (h.norm === pf) iPf = i; if (tokenMatch(h.norm, rest, 'de')) iRest = i; });
+                  if (iPf >= 0 && iRest >= 0) { const a = Math.min(iPf, iRest), b = Math.max(iPf, iRest); return [hay[a].start, hay[b].end]; }
+                }
+              }
+            }
+            if (lang === 'de' && keyNorm(phrase) === 'es gibt') {
+              let iEs = -1, iG = -1;
+              hay.forEach((h, i) => { if (h.norm === 'es') iEs = i; if (tokenMatch(h.norm, 'geben', 'de')) iG = i; });
+              if (iEs >= 0 && iG >= 0 && Math.abs(iEs - iG) <= 2) { const a = Math.min(iEs, iG), b = Math.max(iEs, iG); return [hay[a].start, hay[b].end]; }
+              return null;
+            }
+            return null;
+          }
+          let [ts, te] = r;
+          // extend left to include an article/clitic if the phrase originally had a leading article
+          if (hadArticle && ts > 0) {
+            const prev = hay[ts - 1].norm;
+            if ((ARTICLES_SET[lang] || []).indexOf(prev) >= 0 || (CLITICS[lang] || []).indexOf(prev) >= 0) ts--;
+          }
+          return [hay[ts].start, hay[te - 1].end];
+        }
+        function findJaSpan(sentText, phrase) {
+          const { joined, map } = normJoinMap(sentText);
+          let needle = keyNorm(phrase).replace(/ /g, '');
+          if (!needle) return null;
+          const tryNeedle = n => {
+            if (!n) return null;
+            const idx = joined.indexOf(n);
+            return idx >= 0 ? [map[idx], map[idx + n.length - 1] + 1] : null;
+          };
+          let r = tryNeedle(needle);
+          if (r) return r;
+          // 〜 pattern phrases: use core after 〜
+          let core = needle;
+          if (phrase.indexOf('〜') >= 0 || phrase.indexOf('～') >= 0) core = needle.replace(/^[^ぁ-んァ-ヶ一-龥]+/, '');
+          r = tryNeedle(core); if (r) return r;
+          // lemma variants of the core
+          const vars = lemmaVariantsJA(core);
+          for (const v of vars) { r = tryNeedle(v); if (r) return r; }
+          // voicing variants: て->で after ん (死んでしまう), てくる->てき (てきました)
+          if (core.indexOf('て') === 0) { r = tryNeedle('で' + core.slice(1)); if (r) return r; }
+          if (core === 'てくる' || core === 'でくる') { r = tryNeedle('てき'); if (r) return r; r = tryNeedle('でき'); if (r) return r; }
+          if (core === 'ていく') { r = tryNeedle('ていっ'); if (r) return r; r = tryNeedle('てき'); if (r) return r; }
+          // conjugation stems: for verb-final cores, generate stem forms
+          const stems = new Set();
+          const lastCh = core[core.length - 1];
+          if ('るうくぐすつぬぶむ'.indexOf(lastCh) >= 0) {
+            stems.add(core.slice(0, -1));
+            // ichidan: stem + た/て/ます etc are covered by stem containment
+          }
+          if (core.endsWith('な') || core.endsWith('い')) stems.add(core.slice(0, -1));
+          for (const st of stems) { if (st.length >= 2) { r = tryNeedle(st); if (r) return r; } }
+          // progressive prefix shortening (longest first), min length 2 (1 if single kanji core of len<=2)
+          for (let L = core.length - 1; L >= 2; L--) { r = tryNeedle(core.slice(0, L)); if (r) return r; }
+          if (core.length <= 2 && core.length >= 1 && /[一-龥]/.test(core[0])) { r = tryNeedle(core.slice(0, 1)); if (r) return r; }
+          return null;
+        }
+        
+        
+        function findNameSpans(text, name, lang) {
+          var cased = lang !== 'ja' && lang !== 'ko';
+          var LETTER = /[A-Za-zÀ-ɏḀ-ỿЀ-ӿ0-9]/;
+          var out = [], idx = 0;
+          while (true) {
+            var i = text.indexOf(name, idx);
+            if (i < 0) break;
+            if (cased) {
+              var before = i > 0 ? text[i - 1] : '';
+              var after = i + name.length < text.length ? text[i + name.length] : '';
+              if ((before && LETTER.test(before)) || (after && LETTER.test(after))) { idx = i + 1; continue; }
+            }
+            out.push([i, i + name.length]);
+            idx = i + 1;
+          }
+          return out;
+        }
+        function highlightSentenceHtml(sentObj, article, pi, si) {
+          var text = sentObj.t, lang = article.lang;
+          var marks = [];
+          (sentObj.phrases || []).forEach(function (ph) {
+            var spans = findPhraseSpans(text, ph[0], lang);
+            if (spans) spans.forEach(function (sp) { marks.push({ start: sp[0], end: sp[1], ph: ph[0], nm: false }); });
+          });
+          var names = (PROPER[article.id] || {})[pi + '-' + si] || [];
+          names.forEach(function (nm) {
+            findNameSpans(text, nm, lang).forEach(function (sp) { marks.push({ start: sp[0], end: sp[1], ph: null, nm: true }); });
+          });
+          if (!marks.length) return esc(text);
+          var pts = { '0': true };
+          pts[text.length] = true;
+          marks.forEach(function (mk) { pts[mk.start] = true; pts[mk.end] = true; });
+          var bounds = Object.keys(pts).map(Number).sort(function (x, y) { return x - y; });
+          function keyAt(a0, b0) {
+            var ph = null, phLen = 1e9, nm = false;
+            marks.forEach(function (mk) {
+              if (mk.start <= a0 && mk.end >= b0) {
+                if (mk.nm) nm = true;
+                if (mk.ph && mk.end - mk.start < phLen) { phLen = mk.end - mk.start; ph = mk.ph; }
+              }
+            });
+            return ph ? (nm ? 'B|' + ph : 'P|' + ph) : (nm ? 'N' : '');
+          }
+          var segs = [];
+          for (var i = 0; i < bounds.length - 1; i++) {
+            var a0 = bounds[i], b0 = bounds[i + 1];
+            if (b0 <= a0) continue;
+            var k = keyAt(a0, b0);
+            var last = segs[segs.length - 1];
+            if (last && last.k === k) last.b = b0; else segs.push({ a: a0, b: b0, k: k });
+          }
+          var html = '';
+          segs.forEach(function (sg) {
+            var txt = esc(text.slice(sg.a, sg.b));
+            if (!sg.k) { html += txt; return; }
+            var isN = sg.k.charAt(0) === 'N' || sg.k.charAt(0) === 'B';
+            var ph = sg.k.length > 1 ? sg.k.slice(2) : null;
+            var cls = (ph ? 'mk-ph' : '') + (isN ? (ph ? ' mk-nm' : 'mk-nm') : '');
+            html += '<span class="' + cls + '"' + (ph ? ' data-ph="' + esc(ph) + '"' : '') + '>' + txt + '</span>';
+          });
+          return html;
+        }
+        return { highlightSentenceHtml: highlightSentenceHtml };
+      })();
+
       function renderReader() {
         var a = state.article;
         var el = $("#reader-article");
@@ -13885,6 +14468,7 @@ var ROOTS_IT = [
             '<option value="0.8">0.8× 慢</option><option value="1">1.0× 正常</option><option value="1.2">1.2× 快</option>' +
           '</select></label></div>';
         html += '<p class="hint">划词看解析：选中正文里的单词、词组或句子，松手即弹出本地解析，可朗读。</p>';
+        if (state.mode === 'study') html += '<p class="mark-legend"><span class="lg-ph">渐变底色</span>＝重点词组 · <span class="lg-nm">虚线</span>＝人名 / 地名 / 机构名</p>';
 
         a.paras.forEach(function (p, pi) {
           html += '<section class="para" data-para="' + pi + '">';
@@ -13898,7 +14482,7 @@ var ROOTS_IT = [
           } else {
             p.sents.forEach(function (s, si) {
               html += '<div class="sent-block" id="sentblock-' + pi + '-' + si + '" data-para="' + pi + '" data-sent="' + si + '"><p class="sent-orig" lang="' + a.lang + '"><span class="n">' + (si + 1) + '.</span>' +
-                '<span class="sent">' + esc(s.t) + '</span>' +
+                '<span class="sent">' + MarkHL.highlightSentenceHtml(s, a, pi, si) + '</span>' +
                 '<button class="mini-play" type="button" data-play-sent="' + pi + ':' + si + '" aria-label="朗读这一句">🔊</button></p>';
               html += '<div class="ana">';
               if (s.chunks && s.chunks.length) {
@@ -13943,6 +14527,19 @@ var ROOTS_IT = [
           b.addEventListener("click", function () {
             var parts = b.getAttribute("data-play-sent").split(":");
             speakText(a.paras[+parts[0]].sents[+parts[1]].t, a, b);
+          });
+        });
+        el.querySelectorAll(".mk-ph").forEach(function (sp) {
+          sp.addEventListener("click", function () {
+            var selObj = window.getSelection();
+            if (selObj && !selObj.isCollapsed && selObj.toString().trim()) return; /* 有划词选区时不抢占，交给划词解析 */
+            var phrase = sp.getAttribute("data-ph");
+            if (!phrase) return;
+            var r = sp.getBoundingClientRect();
+            sel.text = phrase; sel.article = a;
+            sel.rect = { left: r.left, top: r.top, bottom: r.bottom, width: r.width };
+            lastLookupKey = phrase + "|" + a.id;
+            doLookup(phrase, a);
           });
         });
         el.querySelectorAll("[data-vocab-jump]").forEach(function (b) {

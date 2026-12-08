@@ -1,25 +1,25 @@
 {
  "version": 1,
- "stage": "1a",
+ "stage": "1b",
  "generated": "2026-12-08",
  "core": [
   {
    "name": "core1",
-   "file": "core/core1.2b407b3d.js",
-   "bytes": 383705,
-   "sha256": "2b407b3d88a822b5a4f47e29a9b14cd41f004d03eff9e279af11d0da0cc04cdd"
+   "file": "core/core1.e6838601.js",
+   "bytes": 387449,
+   "sha256": "e6838601d5683544614f990e4c8df0ad26bdf238072e15de879c5d0659459b91"
   },
   {
    "name": "core4",
-   "file": "core/core4.5b2faf4d.js",
-   "bytes": 34490,
-   "sha256": "5b2faf4d8230a7c8062d2bd9d55b3b6055d943c3c17ee502a01ce775f16e6eb8"
+   "file": "core/core4.1d108826.js",
+   "bytes": 34503,
+   "sha256": "1d108826b995534d1429bc235c07085e7a4af8b4b2a90b4b52f9090233d688f2"
   },
   {
    "name": "core5",
-   "file": "core/core5.cf189c9b.js",
-   "bytes": 46815,
-   "sha256": "cf189c9bf87b88276c7efeb51dbc0ace53b64754b96be585ba7492b9ffb9601d"
+   "file": "core/core5.f1fd3e6d.js",
+   "bytes": 47397,
+   "sha256": "f1fd3e6d749921200c5acb961b603e2e238f3e037486f632895c8f1ead0fc34f"
   }
  ],
  "shards": [

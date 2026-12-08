@@ -897,7 +897,7 @@
             <span class="mast-issue">2026 年 12 月更新 · 每月更新 · 往月按月归档保留</span>
           </div>
           <h1 class="mast-title">Learn The Language</h1>
-          <p class="mast-langs"><span class="lang-item"><span class="lang-zh">英语</span><span class="lang-en">English</span></span><span class="lang-item"><span class="lang-zh">法语</span><span class="lang-en">Français</span></span><span class="lang-item"><span class="lang-zh">日语</span><span class="lang-en">日本語</span></span><span class="lang-item"><span class="lang-zh">韩语</span><span class="lang-en">한국어</span></span><span class="lang-item"><span class="lang-zh">俄语</span><span class="lang-en">Русский</span></span><span class="lang-item"><span class="lang-zh">西班牙语</span><span class="lang-en">Español</span></span><span class="lang-item"><span class="lang-zh">意大利语</span><span class="lang-en">Italiano</span></span><span class="lang-item"><span class="lang-zh">德语</span><span class="lang-en">Deutsch</span></span></p>
+          <p class="mast-langs"></p>
         </header>
 
         <div class="search-island">
@@ -967,16 +967,7 @@
         <div id="roots-browser">
         <div class="roots-langbar">
           <span class="rl-label">语言</span>
-          <span class="roots-tabs" role="group" aria-label="按语言切换词根词缀">
-            <button type="button" data-roots-lang="en" aria-pressed="true">英语 English</button>
-            <button type="button" data-roots-lang="fr" aria-pressed="false">法语 Français</button>
-            <button type="button" data-roots-lang="ja" aria-pressed="false">日语 日本語</button>
-            <button type="button" data-roots-lang="ko" aria-pressed="false">韩语 한국어</button>
-            <button type="button" data-roots-lang="ru" aria-pressed="false">俄语 Русский</button>
-            <button type="button" data-roots-lang="es" aria-pressed="false">西班牙语 Español</button>
-            <button type="button" data-roots-lang="it" aria-pressed="false">意大利语 Italiano</button>
-            <button type="button" data-roots-lang="de" aria-pressed="false">德语 Deutsch</button>
-          </span>
+          <span class="roots-tabs" role="group" aria-label="按语言切换词根词缀" id="roots-lang-tabs"></span>
         </div>
         <div class="roots-controls">
           <span class="roots-tabs" role="group" aria-label="按类型筛选">
@@ -1178,7 +1169,7 @@
     </section>
 
     <script>
-// flrose stage1a loader (fix4 2026-12-08: F-L1 own-error whitelist for digest
+// flrose stage1b loader (1a fix4 loader + manifest stage "1b" accepted; 2026-12-08 stage 1b)
 // rejections, F-L2 crypto-access guard, F-L3 failures-derived integrity
 // status, F-L4 50ms digest guard band + 100ms attempt-budget floor):
 // Integrity status semantics (finalized fix4, derived from the failures set
@@ -1571,7 +1562,7 @@
     if (!isPlainObject(man)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest 根节点不是对象", MANIFEST_URL);
     checkKeys(man, ["version", "stage", "generated", "core", "shards"], "manifest");
     if (man.version !== 1) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest version 必须为 1，实际 " + String(man.version), MANIFEST_URL);
-    if (man.stage !== undefined && man.stage !== "1a") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
+    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
     if (man.generated !== undefined && (typeof man.generated !== "string" || man.generated.length > 32)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest generated 非法", MANIFEST_URL);
     if (!Array.isArray(man.core) || man.core.length < 1 || man.core.length > 8) throw mkErr("MANIFEST_BOUNDS", "manifest", "core 数量非法: " + (Array.isArray(man.core) ? man.core.length : "非数组"), MANIFEST_URL);
     if (!Array.isArray(man.shards) || man.shards.length < 1 || man.shards.length > 64) throw mkErr("MANIFEST_BOUNDS", "manifest", "shards 数量非法: " + (Array.isArray(man.shards) ? man.shards.length : "非数组"), MANIFEST_URL);

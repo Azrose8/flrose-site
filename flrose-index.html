@@ -319,16 +319,16 @@
       .vocab-empty { font-size: 14px; color: var(--ink-3); margin: 0 0 8px; }
 
       /* ---------- selection lookup panel ---------- */
-      #lookup {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: none;
+      .lk-popup {
+        position: fixed; left: 0; right: 0; bottom: 0; display: none;
         background: var(--card); border-top: 1px solid var(--line); box-shadow: var(--shadow);
-        max-height: 68vh; padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
-        flex-direction: column; overflow: hidden;
+        flex-direction: column; overflow: hidden; animation: lkIn .22s ease both;
       }
+      #lookup { z-index: 70; max-height: 68vh; padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
       /* 只有正文区滚动：顶部把手和关闭按钮永远留在原位，滚到哪里都能拖动 */
-      #lookup .lk-scroll { overflow-y: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+      .lk-popup .lk-scroll { overflow-y: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
       @media (min-width: 700px) {
-        #lookup { left: auto; right: 18px; bottom: 18px; width: 440px; border: 1px solid var(--line); border-radius: 14px; }
+        .lk-popup { left: auto; right: 18px; bottom: 18px; width: 440px; border: 1px solid var(--line); border-radius: 14px; }
       }
       #lookup.floating {
         left: auto; right: auto; bottom: auto; width: min(440px, calc(100vw - 16px));
@@ -342,9 +342,11 @@
       .lk-handle:active { cursor: grabbing; }
       .lk-handle-title { font-size: 12.5px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
       .lk-handle-hint { font-size: 12px; color: var(--ink-3); }
-      #lookup .lk-sent { font-family: "Newsreader", Georgia, serif; font-size: 16.5px; line-height: 1.65; margin: 0; background: var(--paper-2); border-radius: 8px; padding: 10px 12px; }
-      #lookup .lk-sent mark { background: var(--hl); color: inherit; border-radius: 2px; padding: 0 1px; }
-      #lookup .lk-orig { font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.5; margin: 0 26px 2px 0; }
+      .lk-popup .lk-sent { font-family: "Newsreader", Georgia, serif; font-size: 16.5px; line-height: 1.55; margin: 0 0 4px; }
+      #lookup .lk-sent { line-height: 1.65; margin: 0; background: var(--paper-2); border-radius: 8px; padding: 10px 12px; }
+      .lk-popup .lk-sent mark { background: var(--hl); color: inherit; border-radius: 2px; padding: 0 1px; }
+      .lk-popup .lk-orig { font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.5; margin: 0 0 2px; }
+      #lookup .lk-orig { margin: 0 26px 2px 0; }
       #lookup .lk-orig mark { background: var(--hl); color: inherit; border-radius: 2px; padding: 0 1px; }
       #lookup .lk-headrow { display: flex; align-items: flex-start; gap: 10px; }
       #lookup .lk-headrow .lk-orig { flex: 1 1 auto; min-width: 0; margin: 0 0 2px; }
@@ -354,19 +356,23 @@
         align-items: center; gap: 5px; min-height: 2.25rem; white-space: nowrap; margin-top: 1px;
       }
       #lookup .lk-speak-btn:hover, #lookup .lk-speak-btn:focus-visible { border-color: var(--accent); }
-      #lookup .lk-speak-note { display: block; font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
-      #lookup .lk-speak-note:empty { display: none; }
-      #lookup .lk-phon { color: var(--ink-2); font-size: 14px; margin: 0 0 8px; }
-      #lookup .lk-sec { font-size: 12.5px; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 12px 0 4px; }
-      #lookup .lk-trans { font-size: 16.5px; margin: 0; }
-      #lookup .lk-def { font-size: 14.5px; margin: 0 0 4px; color: var(--ink); }
-      #lookup .lk-def .pos { color: var(--ink-3); font-style: italic; margin-right: 6px; }
-      #lookup .lk-note { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
+      .lk-popup .lk-speak-note { display: block; font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
+      .lk-popup .lk-speak-note:empty { display: none; }
+      .lk-popup .lk-phon { color: var(--ink-2); font-size: 14px; margin: 0 0 8px; }
+      .lk-popup .lk-sec { font-size: 12.5px; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 12px 0 4px; }
+      .lk-popup .lk-trans { font-size: 16.5px; margin: 0; }
+      .lk-popup .lk-def { font-size: 14.5px; margin: 0 0 4px; color: var(--ink); }
+      .lk-popup .lk-def .pos { color: var(--ink-3); font-style: italic; margin-right: 6px; }
+      .lk-popup .lk-note { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
+      .lk-popup .lk-close {
+        position: static; appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+        border-radius: 999px; width: 2.25rem; height: 2.25rem; cursor: pointer; font-size: 15px; padding: 0; flex: 0 0 auto;
+      }
       #lookup .lk-close {
         position: absolute; top: 10px; right: 10px; appearance: none; border: 1px solid var(--line);
         background: var(--paper); color: var(--ink); border-radius: 999px; width: 2.25rem; height: 2.25rem; cursor: pointer; font-size: 15px; padding: 0;
       }
-      #lookup .lk-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+      .lk-popup .lk-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
       /* ---------- submit ---------- */
       .submit { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 24px; }
@@ -604,7 +610,6 @@
       .root-tile:active, .vocab-item:active, .sent-hit:active { transform: scale(.99); }
       .view-in { animation: viewIn .26s ease both; }
       @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-      #lookup { animation: lkIn .22s ease both; }
       .ls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin: 6px 0 26px; }
       .ls-card { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 20px 22px; }
       .ls-card h2 { font-family: "Noto Serif SC", serif; font-size: 19px; margin: 0 0 10px; }
@@ -810,67 +815,18 @@
     .bk-chapnav .toolbtn[disabled] { opacity: .45; cursor: default; }
     .bk-speak-note { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
     /* 书内解析弹窗 */
-    #book-lookup {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 75; display: none;
-      background: var(--card); border-top: 1px solid var(--line); box-shadow: var(--shadow);
-      max-height: 62vh; padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
-      flex-direction: column; overflow: hidden; animation: lkIn .22s ease both;
-    }
-    #book-lookup .lk-scroll { overflow-y: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    @media (min-width: 700px) {
-      #book-lookup { left: auto; right: 18px; bottom: 18px; width: 440px; border: 1px solid var(--line); border-radius: 14px; }
-    }
-    #book-lookup .lk-handle { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -2px -6px 10px; padding: 6px 8px; border-bottom: 1px dashed var(--line); cursor: grab; touch-action: none; }
-    #book-lookup .lk-handle:active { cursor: grabbing; }
-    #book-lookup .lk-close {
-      position: static; appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
-      border-radius: 999px; width: 2.25rem; height: 2.25rem; cursor: pointer; font-size: 15px; padding: 0; flex: 0 0 auto;
-    }
-    #book-lookup .lk-orig { font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.5; margin: 0 0 2px; }
-    #book-lookup .lk-phon { color: var(--ink-2); font-size: 14px; margin: 0 0 8px; }
-    #book-lookup .lk-sec { font-size: 12.5px; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 12px 0 4px; }
-    #book-lookup .lk-trans { font-size: 16.5px; margin: 0; }
-    #book-lookup .lk-def { font-size: 14.5px; margin: 0 0 4px; color: var(--ink); }
-    #book-lookup .lk-note { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
-    #book-lookup .lk-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    #book-lookup .lk-speak-note { display: block; font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
-    #book-lookup .lk-speak-note:empty { display: none; }
+    #book-lookup { z-index: 75; max-height: 62vh; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); }
     /* 句级解析共用：标题旁朗读钮、原句高亮、分隔线 */
     .lk-speak-top {
       appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
       border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 13.5px; margin-left: auto; flex: 0 0 auto;
     }
     .lk-speak-top:active { transform: scale(.96); }
-    #book-lookup .lk-sent, #uni-lookup .lk-sent { font-family: "Newsreader", Georgia, serif; font-size: 16.5px; line-height: 1.55; margin: 0 0 4px; }
-    #book-lookup .lk-sent mark, #uni-lookup .lk-sent mark { background: var(--hl); color: inherit; border-radius: 2px; padding: 0 1px; }
-    #book-lookup .lk-div, #uni-lookup .lk-div { border: 0; border-top: 1px dashed var(--line); margin: 14px 0 4px; }
+    .lk-popup .lk-div { border: 0; border-top: 1px dashed var(--line); margin: 14px 0 4px; }
     .lk-fu { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
     .lk-fu-panel { width: 100%; }
     /* 全站统一划词弹窗（语言体系 / 词根 / 搜词结果 / 首页说明区） */
-    #uni-lookup {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 76; display: none;
-      background: var(--card); border-top: 1px solid var(--line); box-shadow: var(--shadow);
-      max-height: 62vh; padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
-      flex-direction: column; overflow: hidden; animation: lkIn .22s ease both;
-    }
-    #uni-lookup .lk-scroll { overflow-y: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    @media (min-width: 700px) {
-      #uni-lookup { left: auto; right: 18px; bottom: 18px; width: 440px; border: 1px solid var(--line); border-radius: 14px; }
-    }
-    #uni-lookup .lk-handle { display: flex; align-items: center; gap: 10px; margin: -2px -6px 10px; padding: 6px 8px; border-bottom: 1px dashed var(--line); cursor: grab; touch-action: none; }
-    #uni-lookup .lk-handle:active { cursor: grabbing; }
-    #uni-lookup .lk-close {
-      position: static; appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
-      border-radius: 999px; width: 2.25rem; height: 2.25rem; cursor: pointer; font-size: 15px; padding: 0; flex: 0 0 auto;
-    }
-    #uni-lookup .lk-orig { font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.5; margin: 0 0 2px; }
-    #uni-lookup .lk-phon { color: var(--ink-2); font-size: 14px; margin: 0 0 8px; }
-    #uni-lookup .lk-sec { font-size: 12.5px; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 12px 0 4px; }
-    #uni-lookup .lk-trans { font-size: 16.5px; margin: 0; }
-    #uni-lookup .lk-def { font-size: 14.5px; margin: 0 0 4px; color: var(--ink); }
-    #uni-lookup .lk-note { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
-    #uni-lookup .lk-speak-note { display: block; font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
-    #uni-lookup .lk-speak-note:empty { display: none; }
+    #uni-lookup { z-index: 76; max-height: 62vh; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); }
   </style>
   </head>
   <body>
@@ -1118,23 +1074,9 @@
         </nav>
       </div>
 
-      <div id="book-lookup" role="dialog" aria-label="书内解析">
-        <div class="lk-handle" id="bk-lk-handle" title="拖动可移动弹窗">
-          <span class="lk-handle-title" id="bk-lk-title">解析</span>
-          <button type="button" class="lk-speak-top" id="bk-lk-speak-top" style="display:none">▶ 朗读</button>
-          <button type="button" class="lk-close" id="bk-lk-close" aria-label="关闭">✕</button>
-        </div>
-        <div class="lk-scroll" id="bk-lk-body"></div>
-      </div>
+      <!-- book-lookup shell: created by FLROSE_UI.popup.createShells (stage 1c) -->
 
-      <div id="uni-lookup" role="dialog" aria-label="本地解析">
-        <div class="lk-handle" id="uni-lk-handle" title="拖动可移动弹窗">
-          <span class="lk-handle-title">本地解析</span>
-          <button type="button" class="lk-speak-top" id="uni-lk-speak">▶ 朗读</button>
-          <button type="button" class="lk-close" id="uni-lk-close" aria-label="关闭">✕</button>
-        </div>
-        <div class="lk-scroll" id="uni-lk-body"></div>
-      </div>
+      <!-- uni-lookup shell: created by FLROSE_UI.popup.createShells (stage 1c) -->
 
       <!-- ============ READER VIEW ============ -->
       <div id="view-reader" class="hidden">
@@ -1147,29 +1089,10 @@
     </div>
 
     <!-- lookup panel -->
-    <section id="lookup" aria-live="polite" aria-label="本地解析面板">
-      <div class="lk-handle" id="lk-handle" title="拖动可移动弹窗">
-        <span class="lk-handle-title">本地解析</span>
-        <span class="lk-handle-hint">按住这里可拖动</span>
-      </div>
-      <button class="lk-close" id="lk-close" type="button" aria-label="关闭">✕</button>
-      <div class="lk-scroll" id="lk-scroll">
-        <div class="lk-headrow">
-          <p class="lk-orig" id="lk-orig"></p>
-          <button class="lk-speak-btn" id="lk-speak" type="button" aria-label="朗读这个词" title="按文章语言朗读这个词">🔊 朗读</button>
-        </div>
-        <span class="lk-speak-note" id="lk-speak-note" role="status"></span>
-        <p class="lk-phon" id="lk-phon"></p>
-        <div id="lk-body"></div>
-        <div class="lk-actions">
-          <button class="toolbtn" id="lk-copy" type="button">复制选中内容</button>
-          <span class="lk-note" id="lk-copy-ok" role="status" style="margin:0;align-self:center"></span>
-        </div>
-      </div>
-    </section>
+    <!-- lookup shell: created by FLROSE_UI.popup.createShells (stage 1c) -->
 
     <script>
-// flrose stage1b loader (1a fix4 loader + manifest stage "1b" accepted; 2026-12-08 stage 1b)
+// flrose stage1c loader (1a fix4 loader + manifest stages "1a"/"1b"/"1c" accepted; 2026-12-08 stage 1c; integrity logic unchanged from fix4)
 // rejections, F-L2 crypto-access guard, F-L3 failures-derived integrity
 // status, F-L4 50ms digest guard band + 100ms attempt-budget floor):
 // Integrity status semantics (finalized fix4, derived from the failures set
@@ -1562,7 +1485,7 @@
     if (!isPlainObject(man)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest 根节点不是对象", MANIFEST_URL);
     checkKeys(man, ["version", "stage", "generated", "core", "shards"], "manifest");
     if (man.version !== 1) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest version 必须为 1，实际 " + String(man.version), MANIFEST_URL);
-    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
+    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
     if (man.generated !== undefined && (typeof man.generated !== "string" || man.generated.length > 32)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest generated 非法", MANIFEST_URL);
     if (!Array.isArray(man.core) || man.core.length < 1 || man.core.length > 8) throw mkErr("MANIFEST_BOUNDS", "manifest", "core 数量非法: " + (Array.isArray(man.core) ? man.core.length : "非数组"), MANIFEST_URL);
     if (!Array.isArray(man.shards) || man.shards.length < 1 || man.shards.length > 64) throw mkErr("MANIFEST_BOUNDS", "manifest", "shards 数量非法: " + (Array.isArray(man.shards) ? man.shards.length : "非数组"), MANIFEST_URL);

@@ -654,7 +654,7 @@
       table.lsd-t thead th { background: var(--paper-2); color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
       table.lsd-t tbody tr:last-child > td, table.lsd-t tbody tr:last-child > th { border-bottom: 0; }
       table.lsd-t td.k, table.lsd-t th.k { font-weight: 600; color: var(--ink); }
-      /*ARCHIVE-ANCHOR:A15*/
+      /*ARCHIVE-ANCHOR:A15a*/
 
       @keyframes lkIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -670,6 +670,7 @@
            按自然宽度横滚。句型模板卡（.lsd-tpl）内的表不贴合，避免卡内留空。 */
       .lsd-tw { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table.lsd-t { width: 100%; min-width: 100%; line-height: 1.65; }
+      /*ARCHIVE-ANCHOR:A15b*/
       .lsd-tw.is-wide > table.lsd-t { width: max-content; min-width: 100%; max-width: none; }
       .lsd-tw.is-narrow { width: fit-content; }
       .lsd-tw.is-narrow > table.lsd-t { width: auto; min-width: 0; }
@@ -693,6 +694,7 @@
         table.lsd-t th, table.lsd-t td { padding: 8px 10px; }
         table.lsd-t thead th { font-size: 13px; white-space: normal; }
         .lsd-tw.is-wide table.lsd-t thead th { white-space: nowrap; }
+        /*ARCHIVE-ANCHOR:A15c*/
         .lsd-tw { margin: 8px 0 14px; border-radius: 10px; }
         /* 表格之外的正文保持疏朗：小节之间、例句与模板块之间留足气口，不挤 */
         #langsys-detail .lsd-sec { margin-bottom: 34px; }
@@ -784,10 +786,20 @@
     .bk-text.fs-s .bk-p { font-size: 17px; }
     .bk-text.fs-m .bk-p { font-size: 19.5px; }
     .bk-text.fs-l .bk-p { font-size: 22px; }
-    .bk-text .bk-p-en { color: var(--ink-2); margin-top: 8px; }
-    .bk-text.fs-s .bk-p-en { font-size: 15.5px; }
-    .bk-text.fs-m .bk-p-en { font-size: 17.5px; }
-    .bk-text.fs-l .bk-p-en { font-size: 19.5px; }
+    .bk-text .bk-p-pair { color: var(--ink-2); margin-top: 8px; }
+    .bk-text.fs-s .bk-p-pair { font-size: 15.5px; }
+    .bk-text.fs-m .bk-p-pair { font-size: 17.5px; }
+    .bk-text.fs-l .bk-p-pair { font-size: 19.5px; }
+    /* stage 4 difficulty */
+    .card-cov { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+    .sort-bar { margin: 0 0 12px; }
+    .diff-panel { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); font-size: 13px; }
+    .df-band { font-weight: 700; color: var(--ink); }
+    .df-bar { display: inline-flex; align-items: center; gap: 6px; }
+    .df-track { display: inline-block; width: 72px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+    .df-fill { display: block; height: 100%; background: var(--accent); }
+    .df-meta { color: var(--ink-2); }
+
     .bk-para { padding: 14px 0 12px; border-bottom: 1px dashed var(--line); }
     .bk-para .bk-play { margin-top: 8px; }
     .bk-text .mk-ph {
@@ -950,6 +962,7 @@
             </div>
           </aside>
           <div class="layout-main">
+            <div class="sort-bar"><button type="button" class="toolbtn" id="sort-toggle" aria-pressed="false">按难度排序（易 → 难）</button></div>
             <div id="cards"></div>
           </div>
         </div>
@@ -1029,7 +1042,7 @@
         <div class="toolbar">
           <span class="seg" id="bk-mode" role="group" aria-label="双语显示模式">
             <button type="button" data-mode="orig" aria-pressed="false">原版</button>
-            <button type="button" data-mode="en" aria-pressed="false">英文</button>
+            <button type="button" data-mode="pair" data-pair-mode="1" aria-pressed="false">对照语言</button>
             <button type="button" data-mode="both" aria-pressed="true">对照</button>
           </span>
           <span class="seg" id="bk-font" role="group" aria-label="字号">
@@ -1073,7 +1086,7 @@
     <!-- lookup shell: created by FLROSE_UI.popup.createShells (stage 1c) -->
 
     <script>
-// flrose stage3 loader (stage2 loader + manifest stage "3" accepted; 2026-12-09 stage 3; integrity logic unchanged from fix4)
+// flrose stage4 loader (stage3 loader + manifest stage "4" accepted; 2026-12-09 stage 4; integrity logic unchanged from fix4)
 // rejections, F-L2 crypto-access guard, F-L3 failures-derived integrity
 // status, F-L4 50ms digest guard band + 100ms attempt-budget floor):
 // Integrity status semantics (finalized fix4, derived from the failures set
@@ -1466,7 +1479,7 @@
     if (!isPlainObject(man)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest 根节点不是对象", MANIFEST_URL);
     checkKeys(man, ["version", "stage", "generated", "core", "shards"], "manifest");
     if (man.version !== 1) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest version 必须为 1，实际 " + String(man.version), MANIFEST_URL);
-    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2" && man.stage !== "3") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
+    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2" && man.stage !== "3" && man.stage !== "4") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
     if (man.generated !== undefined && (typeof man.generated !== "string" || man.generated.length > 32)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest generated 非法", MANIFEST_URL);
     if (!Array.isArray(man.core) || man.core.length < 1 || man.core.length > 8) throw mkErr("MANIFEST_BOUNDS", "manifest", "core 数量非法: " + (Array.isArray(man.core) ? man.core.length : "非数组"), MANIFEST_URL);
     if (!Array.isArray(man.shards) || man.shards.length < 1 || man.shards.length > 64) throw mkErr("MANIFEST_BOUNDS", "manifest", "shards 数量非法: " + (Array.isArray(man.shards) ? man.shards.length : "非数组"), MANIFEST_URL);

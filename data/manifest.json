@@ -1,13 +1,13 @@
 {
  "version": 1,
- "stage": "1c",
- "generated": "2026-12-08",
+ "stage": "2",
+ "generated": "2026-12-09",
  "core": [
   {
    "name": "core1",
-   "file": "core/core1.6da49c10.js",
-   "bytes": 407869,
-   "sha256": "6da49c10543d45605e73f3c37a49849bf3485ec757507cfcbb494615eedcc7e1"
+   "file": "core/core1.0fb399c2.js",
+   "bytes": 366886,
+   "sha256": "0fb399c22b691b7cb73d46eae966e7c4f6c3af1b2f3ecf48786cddd978110c32"
   },
   {
    "name": "core4",
@@ -17,9 +17,9 @@
   },
   {
    "name": "core5",
-   "file": "core/core5.85f8c52e.js",
-   "bytes": 41214,
-   "sha256": "85f8c52eea0873cb7bada60482662b0b8fa546d16cc1c239f21b01c9f799ea19"
+   "file": "core/core5.83dd5dbb.js",
+   "bytes": 40497,
+   "sha256": "83dd5dbb0ee4afde6a6088f32f0db2ab6805b604019d61e74a8aea12d2b2282d"
   }
  ],
  "shards": [
@@ -162,115 +162,6 @@
     },
     {
      "name": "ROOTS_DE",
-     "kind": "whole"
-    }
-   ]
-  },
-  {
-   "id": "words-ja",
-   "file": "data/words-ja.b8b3bd18.json",
-   "lang": "ja",
-   "type": "words",
-   "archivedPendingStage2": true,
-   "bytes": 139899,
-   "sha256": "b8b3bd18633add4f8e4b672faf70f4b8da27fc991cfa7f80e46bac97bcdf6500",
-   "objects": [
-    {
-     "name": "WORD_TABLE_JA",
-     "kind": "whole"
-    },
-    {
-     "name": "ROOTS_JA",
-     "kind": "whole"
-    }
-   ]
-  },
-  {
-   "id": "words-ko",
-   "file": "data/words-ko.411c389a.json",
-   "lang": "ko",
-   "type": "words",
-   "archivedPendingStage2": true,
-   "bytes": 249899,
-   "sha256": "411c389a0a2b11855897174b29e24f63a52f558fe4fc8521c6101fc6609fc5ca",
-   "objects": [
-    {
-     "name": "WORD_TABLE_KO",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_KO2",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_KO3",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_KO4",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_KO5",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_KO6",
-     "kind": "whole"
-    },
-    {
-     "name": "KO_ROLE",
-     "kind": "whole"
-    },
-    {
-     "name": "IRREG_KO",
-     "kind": "whole"
-    },
-    {
-     "name": "ROOTS_KO",
-     "kind": "whole"
-    }
-   ]
-  },
-  {
-   "id": "words-ru",
-   "file": "data/words-ru.7161b91e.json",
-   "lang": "ru",
-   "type": "words",
-   "archivedPendingStage2": true,
-   "bytes": 377345,
-   "sha256": "7161b91e407f6d23e16042766bbde7344d359c2715a7dade04f79b2f643b092d",
-   "objects": [
-    {
-     "name": "WORD_TABLE_RU",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_RU2",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_RU3",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_RU4",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_RU5",
-     "kind": "whole"
-    },
-    {
-     "name": "WORD_TABLE_RU6",
-     "kind": "whole"
-    },
-    {
-     "name": "RU_ROLE",
-     "kind": "whole"
-    },
-    {
-     "name": "ROOTS_RU",
      "kind": "whole"
     }
    ]
@@ -461,84 +352,6 @@
      "name": "COVER_STYLE",
      "kind": "key-part",
      "part": "de"
-    }
-   ]
-  },
-  {
-   "id": "articles-ja",
-   "file": "data/articles-ja.3e6033b5.json",
-   "lang": "ja",
-   "type": "articles",
-   "archivedPendingStage2": true,
-   "bytes": 201730,
-   "sha256": "3e6033b52dfc30c785eca8fa8bd525f5511a37b382a8cc01c44ab19fd0269226",
-   "objects": [
-    {
-     "name": "ARTICLES",
-     "kind": "array-part",
-     "part": "ja"
-    },
-    {
-     "name": "ARTICLE_IMPORTANCE",
-     "kind": "key-part",
-     "part": "ja"
-    },
-    {
-     "name": "COVER_STYLE",
-     "kind": "key-part",
-     "part": "ja"
-    }
-   ]
-  },
-  {
-   "id": "articles-ko",
-   "file": "data/articles-ko.ada4543b.json",
-   "lang": "ko",
-   "type": "articles",
-   "archivedPendingStage2": true,
-   "bytes": 182943,
-   "sha256": "ada4543b17900be3fe42dd5c5aa93d7a653e6fb2573ccdcdea856d6578388691",
-   "objects": [
-    {
-     "name": "ARTICLES",
-     "kind": "array-part",
-     "part": "ko"
-    },
-    {
-     "name": "ARTICLE_IMPORTANCE",
-     "kind": "key-part",
-     "part": "ko"
-    },
-    {
-     "name": "COVER_STYLE",
-     "kind": "key-part",
-     "part": "ko"
-    }
-   ]
-  },
-  {
-   "id": "articles-ru",
-   "file": "data/articles-ru.1cd66a16.json",
-   "lang": "ru",
-   "type": "articles",
-   "archivedPendingStage2": true,
-   "bytes": 222684,
-   "sha256": "1cd66a166c6854505071f3b46e727d33ada4f078ff7cbbe62aec41562f20eb3a",
-   "objects": [
-    {
-     "name": "ARTICLES",
-     "kind": "array-part",
-     "part": "ru"
-    },
-    {
-     "name": "ARTICLE_IMPORTANCE",
-     "kind": "key-part",
-     "part": "ru"
-    },
-    {
-     "name": "COVER_STYLE",
-     "kind": "key-part",
-     "part": "ru"
     }
    ]
   },
@@ -770,69 +583,6 @@
      "name": "LANGSYS_SENT_DATA",
      "kind": "key-part",
      "part": "de"
-    }
-   ]
-  },
-  {
-   "id": "langsys-ja",
-   "file": "data/langsys-ja.649aba32.json",
-   "lang": "ja",
-   "type": "langsys",
-   "archivedPendingStage2": true,
-   "bytes": 69092,
-   "sha256": "649aba3239b0fe586ffb906e900f44ee85bad2701d0e32f3d83ea7d5668c862b",
-   "objects": [
-    {
-     "name": "LANGSYS_DETAIL",
-     "kind": "key-part",
-     "part": "ja"
-    },
-    {
-     "name": "LANGSYS_SENT_DATA",
-     "kind": "key-part",
-     "part": "ja"
-    }
-   ]
-  },
-  {
-   "id": "langsys-ko",
-   "file": "data/langsys-ko.66917903.json",
-   "lang": "ko",
-   "type": "langsys",
-   "archivedPendingStage2": true,
-   "bytes": 50859,
-   "sha256": "669179033279993f520b8b9bb210f14f7b5fd5b10af1467e3f7003f55943ca75",
-   "objects": [
-    {
-     "name": "LANGSYS_DETAIL",
-     "kind": "key-part",
-     "part": "ko"
-    },
-    {
-     "name": "LANGSYS_SENT_DATA",
-     "kind": "key-part",
-     "part": "ko"
-    }
-   ]
-  },
-  {
-   "id": "langsys-ru",
-   "file": "data/langsys-ru.ec7d6b8f.json",
-   "lang": "ru",
-   "type": "langsys",
-   "archivedPendingStage2": true,
-   "bytes": 71888,
-   "sha256": "ec7d6b8f14c309fdb7cf31a80caf46c384c6dad4cf971316d34bb0c8049a1cea",
-   "objects": [
-    {
-     "name": "LANGSYS_DETAIL",
-     "kind": "key-part",
-     "part": "ru"
-    },
-    {
-     "name": "LANGSYS_SENT_DATA",
-     "kind": "key-part",
-     "part": "ru"
     }
    ]
   }

@@ -884,6 +884,33 @@
     .lr-vocab-add { margin-left: 8px; font-size: 12px; color: var(--accent, #b4552d); cursor: pointer; white-space: nowrap; }
     .lr-import-preview { border: 1px solid var(--line, #ccc); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
     .lr-empty { color: var(--ink-2, #555); }
+    /* stage 5: course + pair alignment + training */
+    #view-course { max-width: 1020px; margin: 0 auto; }
+    .course-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 20px 22px; margin: 18px 0; box-shadow: var(--shadow); }
+    .course-card h3 { margin: 0 0 8px; font-family: "Noto Serif SC", serif; }
+    .course-cov { font-size: 14px; color: var(--accent-ink); }
+    .course-bar { height: 8px; border-radius: 4px; background: var(--paper-2); overflow: hidden; margin: 6px 0 10px; }
+    .course-bar span { display: block; height: 100%; background: var(--accent); }
+    .course-note { font-size: 14px; color: var(--ink-2); }
+    .course-stage { border-top: 1px dashed var(--line); padding: 12px 0 4px; margin-top: 12px; }
+    .course-stage h4 { margin: 0 0 6px; }
+    .course-stage p { font-size: 14px; color: var(--ink-2); margin: 4px 0 8px; }
+    .course-badge { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--ink-2); vertical-align: middle; }
+    .course-badge-done { color: var(--accent-ink); border-color: var(--accent); }
+    .course-badge-mastered { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+    .course-badge-empty { color: var(--ink-3); }
+    .course-batch, .course-art { font-size: 14px; padding: 4px 0; }
+    .course-next { font-size: 15px; }
+    .course-gate { font-size: 14px; color: var(--ink-2); }
+    .course-quiz, .course-practice { margin: 10px 0; }
+    .course-readbar { margin: 26px 0 6px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .lr-train { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 6px; }
+    .bk-para-no { font-size: 12px; color: var(--ink-3); margin-right: 8px; }
+    .bk-pairwrap .bk-side { cursor: pointer; border-radius: 8px; }
+    .bk-pairwrap.bk-active { background: var(--accent-soft); border-radius: 10px; padding-left: 10px; padding-right: 10px; }
+    .lk-pairline { font-size: 14px; color: var(--ink-2); border-left: 3px solid var(--accent); padding: 4px 10px; margin: 8px 0; background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+    .lsd-target { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+
 </style>
   </head>
   <body>
@@ -894,6 +921,7 @@
         <button type="button" id="nav-langsys" aria-pressed="false">语言体系</button>
         <button type="button" id="nav-books" aria-pressed="false">书刊</button>
         <button type="button" id="nav-learn" aria-pressed="false">学习记录<span class="lr-due-badge" id="nav-learn-due" style="display:none"></span></button>
+        <button type="button" id="nav-course" aria-pressed="false">课程</button>
         <span class="theme-switch" role="group" aria-label="主题切换：简洁、护眼、深色">
           <span class="ts-thumb" id="ts-thumb" aria-hidden="true"></span>
           <button type="button" data-theme-set="clean" aria-pressed="true">简洁</button>
@@ -1072,6 +1100,15 @@
         <div id="learn-body"></div>
       </div>
 
+      <!-- ============ COURSE VIEW (stage 5) ============ -->
+      <div id="view-course" class="hidden">
+        <div class="roots-head">
+          <h2>课程</h2>
+          <p class="lede">五门语言各一条零基础路径：体系入门、高频词、入门文章、进阶文章，进度由学习记录自动判定。</p>
+        </div>
+        <div id="course-body"></div>
+      </div>
+
       <!-- ============ READER VIEW ============ -->
       <div id="view-reader" class="hidden">
         <div class="reader-head">
@@ -1086,7 +1123,7 @@
     <!-- lookup shell: created by FLROSE_UI.popup.createShells (stage 1c) -->
 
     <script>
-// flrose stage4 loader (stage3 loader + manifest stage "4" accepted; 2026-12-09 stage 4; integrity logic unchanged from fix4)
+// flrose stage5 loader (stage4 loader + manifest stage "5" accepted; 2026-12-09 stage 5; integrity logic unchanged from fix4)
 // rejections, F-L2 crypto-access guard, F-L3 failures-derived integrity
 // status, F-L4 50ms digest guard band + 100ms attempt-budget floor):
 // Integrity status semantics (finalized fix4, derived from the failures set
@@ -1479,7 +1516,7 @@
     if (!isPlainObject(man)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest 根节点不是对象", MANIFEST_URL);
     checkKeys(man, ["version", "stage", "generated", "core", "shards"], "manifest");
     if (man.version !== 1) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest version 必须为 1，实际 " + String(man.version), MANIFEST_URL);
-    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2" && man.stage !== "3" && man.stage !== "4") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
+    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2" && man.stage !== "3" && man.stage !== "4" && man.stage !== "5") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
     if (man.generated !== undefined && (typeof man.generated !== "string" || man.generated.length > 32)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest generated 非法", MANIFEST_URL);
     if (!Array.isArray(man.core) || man.core.length < 1 || man.core.length > 8) throw mkErr("MANIFEST_BOUNDS", "manifest", "core 数量非法: " + (Array.isArray(man.core) ? man.core.length : "非数组"), MANIFEST_URL);
     if (!Array.isArray(man.shards) || man.shards.length < 1 || man.shards.length > 64) throw mkErr("MANIFEST_BOUNDS", "manifest", "shards 数量非法: " + (Array.isArray(man.shards) ? man.shards.length : "非数组"), MANIFEST_URL);

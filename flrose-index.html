@@ -654,10 +654,7 @@
       table.lsd-t thead th { background: var(--paper-2); color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
       table.lsd-t tbody tr:last-child > td, table.lsd-t tbody tr:last-child > th { border-bottom: 0; }
       table.lsd-t td.k, table.lsd-t th.k { font-weight: 600; color: var(--ink); }
-      table.lsd-t.goju td { text-align: center; font-size: 16.5px; line-height: 1.45; }
-      table.lsd-t.goju th { text-align: center; }
-      table.lsd-t.goju td .rom { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; }
-      table.lsd-t.goju td.rowh { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 14px; }
+      /*ARCHIVE-ANCHOR:A15*/
 
       @keyframes lkIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -673,7 +670,6 @@
            按自然宽度横滚。句型模板卡（.lsd-tpl）内的表不贴合，避免卡内留空。 */
       .lsd-tw { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table.lsd-t { width: 100%; min-width: 100%; line-height: 1.65; }
-      table.lsd-t.goju { min-width: 480px; }
       .lsd-tw.is-wide > table.lsd-t { width: max-content; min-width: 100%; max-width: none; }
       .lsd-tw.is-narrow { width: fit-content; }
       .lsd-tw.is-narrow > table.lsd-t { width: auto; min-width: 0; }
@@ -697,8 +693,6 @@
         table.lsd-t th, table.lsd-t td { padding: 8px 10px; }
         table.lsd-t thead th { font-size: 13px; white-space: normal; }
         .lsd-tw.is-wide table.lsd-t thead th { white-space: nowrap; }
-        table.lsd-t.goju td { font-size: 16px; padding: 8px 5px; }
-        table.lsd-t.goju td .rom { font-size: 11px; }
         .lsd-tw { margin: 8px 0 14px; border-radius: 10px; }
         /* 表格之外的正文保持疏朗：小节之间、例句与模板块之间留足气口，不挤 */
         #langsys-detail .lsd-sec { margin-bottom: 34px; }
@@ -869,7 +863,7 @@
         <section class="roots-entry" aria-label="语言体系核心特点入口">
           <div class="re-text">
             <h2>语言体系核心特点</h2>
-            <p>八门语言各自最核心的特点与记词规则，先看体系，再记单词。</p>
+            <p>五门语言各自最核心的特点与记词规则，先看体系，再记单词。</p>
           </div>
           <button class="re-go" id="btn-langsys-entry" type="button">进入语言体系 →</button>
         </section>
@@ -918,7 +912,7 @@
         <div class="roots-head">
           <button class="backbtn" id="btn-roots-back" type="button">← 返回文章列表</button>
           <h1>词根词缀拓展</h1>
-          <p class="roots-lede">以词根、前缀、后缀为基准拓展单词：英语 90 个高频条目，法语 39 个核心条目，日语 37 个构词条目，韩语 36 个构词条目，俄语 44 个构词条目，西班牙语 37 个核心条目，意大利语 44 个核心条目，德语 36 个核心条目，用上方「语言」切换查看。点开卡片看详情。</p>
+          <p class="roots-lede">以词根、前缀、后缀为基准拓展单词：英语 90 个高频条目，法语 39 个核心条目，西班牙语 37 个核心条目，意大利语 44 个核心条目，德语 36 个核心条目，用上方「语言」切换查看。点开卡片看详情。</p>
         </div>
         <div id="roots-browser">
         <div class="roots-langbar">
@@ -940,7 +934,7 @@
         <p class="roots-count" id="roots-count" role="status"></p>
         <div id="roots-list"></div>
         <footer>
-          <p>例词发音：英语为英式音标，法语为国际音标，日语为假名，韩语为谚文，俄语标重音，西语、意语、德语为分音节标注（大写音节为重读音节）。</p>
+          <p>例词发音：英语为英式音标，法语为国际音标，西语、意语、德语为分音节标注（大写音节为重读音节）。</p>
         </footer>
         </div>
         <div id="root-detail" class="hidden"></div>
@@ -954,82 +948,7 @@
           <h1>语言体系核心特点</h1>
           <p class="roots-lede">每门语言先抓住最核心的特点，记词时按该语言的规则记，效率更高。</p>
         </div>
-        <div class="ls-grid">
-          <section class="ls-card" data-langsys="en" tabindex="0" role="button" aria-label="查看en完整体系">
-            <h2>英语 <span class="ls-en">English</span></h2>
-            <ul>
-              <li>名词没有阴阳性，单复数分明。</li>
-              <li>冠词 a / an / the 区分「泛指一个」与「特指」。</li>
-              <li>名词分可数与不可数：可数名词有复数（多为 -s / -es，另有不规则变化），不可数名词不加复数。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>标英式音标；名词标明可数性与复数形式。</p>
-          </section>
-          <section class="ls-card" data-langsys="fr" tabindex="0" role="button" aria-label="查看fr完整体系">
-            <h2>法语 <span class="ls-en">Français</span></h2>
-            <ul>
-              <li>名词分阳性、阴性，有单数与复数。</li>
-              <li>冠词随名词的性与数变化：le / la / les、un / une / des。</li>
-              <li>形容词、冠词要与所修饰名词的性、数保持一致。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>名词连冠词一起记（如 le livre、la table），标明阴阳性与复数形式。</p>
-          </section>
-          <section class="ls-card" data-langsys="ja" tabindex="0" role="button" aria-label="查看ja完整体系">
-            <h2>日语 <span class="ls-en">日本語</span></h2>
-            <ul>
-              <li>名词无冠词、无性别，单复数一般不作区分。</li>
-              <li>句子成分靠助词标示：は（主题）、が（主格）、を（宾格）、に・へ（方向）、で（场所/手段）。</li>
-              <li>语序为「主语—宾语—动词」，动词在句末。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>标假名读音，重常用搭配（如「雨が降る」整体记）。</p>
-          </section>
-          <section class="ls-card" data-langsys="ko" tabindex="0" role="button" aria-label="查看ko完整体系">
-            <h2>韩语 <span class="ls-en">한국어</span></h2>
-            <ul>
-              <li>名词无冠词、无性别，复数标记 들 可加可不加。</li>
-              <li>助词体系发达：은/는（主题）、이/가（主格）、을/를（宾格）、에・에서（场所）紧跟名词标示成分。</li>
-              <li>敬语与句末语体分明（합니다 体、해요 体等），动词词尾随之变化；汉字词占词汇大半。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>标谚文读音与常用搭配；汉字词注明汉字（如 학교 學校）。</p>
-          </section>
-          <section class="ls-card" data-langsys="ru" tabindex="0" role="button" aria-label="查看ru完整体系">
-            <h2>俄语 <span class="ls-en">Русский</span></h2>
-            <ul>
-              <li>名词分阳性、阴性、中性三性，有单数与复数。</li>
-              <li>六个格（主格、属格、与格、宾格、工具格、前置格）：名词、形容词、代词都随格变格，词序因此较自由。</li>
-              <li>没有冠词；动词分完成体与未完成体。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>名词标词性、重音与格变化要点。</p>
-          </section>
-          <section class="ls-card" data-langsys="es" tabindex="0" role="button" aria-label="查看es完整体系">
-            <h2>西班牙语 <span class="ls-en">Español</span></h2>
-            <ul>
-              <li>名词分阳性、阴性，有单数与复数。</li>
-              <li>冠词随性、数变化：el / la / los / las、un / una / unos / unas。</li>
-              <li>形容词与名词性、数一致；动词变位按人称与时态成套变化。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>名词连冠词一起记（如 el libro、la mesa），标明阴阳性与复数形式。</p>
-          </section>
-          <section class="ls-card" data-langsys="it" tabindex="0" role="button" aria-label="查看it完整体系">
-            <h2>意大利语 <span class="ls-en">Italiano</span></h2>
-            <ul>
-              <li>名词分阳性、阴性，有单数与复数。</li>
-              <li>定冠词形式最多：il / lo / la / l' / i / gli / le，随名词的性、数与开头音变化。</li>
-              <li>形容词与名词性、数一致；名词复数多以元音变化收尾（-o → -i、-a → -e）。</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>名词连冠词一起记（如 il libro、la casa），标明阴阳性与复数形式。</p>
-          </section>
-          <section class="ls-card" data-langsys="de" tabindex="0" role="button" aria-label="查看德语完整体系">
-            <h2>德语 <span class="ls-en">Deutsch</span></h2>
-            <ul>
-              <li>名词分阳、阴、中三性，首字母永远大写。</li>
-              <li>冠词随性、数与四格（主格、宾格、与格、属格）变化：der Mann、die Frau、das Kind。</li>
-              <li>动词在主句里永远站在第二位，其余部分被推到句末（动词框结构）。</li>
-              <li>复合词能无限拼接：长词从后往前拆，每个成分都认识。</li>
-              <li>分离动词的前缀会跑到句末：Ich stehe um 7 Uhr auf.（aufstehen 起床）</li>
-            </ul>
-            <p class="ls-rule"><b>记词规则：</b>名词连冠词与复数一起记（如 der Tisch, die Tische），标阴阳中三性与四格变化要点；动词标分离/不分离与完成时助动词（haben / sein）。</p>
-          </section>
-        </div>
+        <div class="ls-grid"></div>
         <div id="langsys-detail" class="hidden"></div>
       </div>
 
@@ -1092,7 +1011,7 @@
     <!-- lookup shell: created by FLROSE_UI.popup.createShells (stage 1c) -->
 
     <script>
-// flrose stage1c loader (1a fix4 loader + manifest stages "1a"/"1b"/"1c" accepted; 2026-12-08 stage 1c; integrity logic unchanged from fix4)
+// flrose stage2 loader (1a fix4 loader + manifest stages "1a"/"1b"/"1c"/"2" accepted; 2026-12-09 stage 2; integrity logic unchanged from fix4)
 // rejections, F-L2 crypto-access guard, F-L3 failures-derived integrity
 // status, F-L4 50ms digest guard band + 100ms attempt-budget floor):
 // Integrity status semantics (finalized fix4, derived from the failures set
@@ -1485,7 +1404,7 @@
     if (!isPlainObject(man)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest 根节点不是对象", MANIFEST_URL);
     checkKeys(man, ["version", "stage", "generated", "core", "shards"], "manifest");
     if (man.version !== 1) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest version 必须为 1，实际 " + String(man.version), MANIFEST_URL);
-    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
+    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
     if (man.generated !== undefined && (typeof man.generated !== "string" || man.generated.length > 32)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest generated 非法", MANIFEST_URL);
     if (!Array.isArray(man.core) || man.core.length < 1 || man.core.length > 8) throw mkErr("MANIFEST_BOUNDS", "manifest", "core 数量非法: " + (Array.isArray(man.core) ? man.core.length : "非数组"), MANIFEST_URL);
     if (!Array.isArray(man.shards) || man.shards.length < 1 || man.shards.length > 64) throw mkErr("MANIFEST_BOUNDS", "manifest", "shards 数量非法: " + (Array.isArray(man.shards) ? man.shards.length : "非数组"), MANIFEST_URL);

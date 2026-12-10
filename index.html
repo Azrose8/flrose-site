@@ -807,6 +807,8 @@
     .df-track { display: inline-block; width: 72px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
     .df-fill { display: block; height: 100%; background: var(--accent); }
     .df-meta { color: var(--ink-2); }
+    /* diffscale 6.2：难度双口径说明行 */
+    .df-note { flex-basis: 100%; color: var(--ink-2); font-size: 12.5px; line-height: 1.55; }
 
     .bk-para { padding: 14px 0 12px; border-bottom: 1px dashed var(--line); }
     .bk-para .bk-play { margin-top: 8px; }
@@ -1643,7 +1645,7 @@
     if (!isPlainObject(man)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest 根节点不是对象", MANIFEST_URL);
     checkKeys(man, ["version", "stage", "generated", "core", "shards"], "manifest");
     if (man.version !== 1) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest version 必须为 1，实际 " + String(man.version), MANIFEST_URL);
-    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2" && man.stage !== "3" && man.stage !== "4" && man.stage !== "5" && man.stage !== "6" && man.stage !== "6.1") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
+    if (man.stage !== undefined && man.stage !== "1a" && man.stage !== "1b" && man.stage !== "1c" && man.stage !== "2" && man.stage !== "3" && man.stage !== "4" && man.stage !== "5" && man.stage !== "6" && man.stage !== "6.1" && man.stage !== "6.2") throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest stage 非法: " + String(man.stage), MANIFEST_URL);
     if (man.generated !== undefined && (typeof man.generated !== "string" || man.generated.length > 32)) throw mkErr("MANIFEST_SCHEMA", "manifest", "manifest generated 非法", MANIFEST_URL);
     if (!Array.isArray(man.core) || man.core.length < 1 || man.core.length > 8) throw mkErr("MANIFEST_BOUNDS", "manifest", "core 数量非法: " + (Array.isArray(man.core) ? man.core.length : "非数组"), MANIFEST_URL);
     if (!Array.isArray(man.shards) || man.shards.length < 1 || man.shards.length > 64) throw mkErr("MANIFEST_BOUNDS", "manifest", "shards 数量非法: " + (Array.isArray(man.shards) ? man.shards.length : "非数组"), MANIFEST_URL);
